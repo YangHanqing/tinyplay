@@ -1,419 +1,204 @@
 (function () {
   var ZH = 'zh-CN';
   var EN = 'en';
+  var ARROW_ICON = '<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>';
 
   var messages = {};
   messages[ZH] = {
     page_title: 'TinyPlay — 闲置 PC，接管电视',
-    meta_description: 'TinyPlay：让闲置 Windows PC 或 Mac 接上电视，用手机控制 Jellyfin、NAS 文件、IPTV 和支持的网站播放。',
+    meta_description: 'TinyPlay：让闲置 Windows PC 或 Mac 接上电视，用手机浏览器控制 Emby、Jellyfin、Plex、NAS 文件、IPTV 与在线视频。另有 Apple TV 与 iOS 原生版。',
     og_title: 'TinyPlay — 闲置 PC，接管电视',
-    og_description: '手机遥控，电脑接电视播放。Jellyfin、NAS 文件和 IPTV 都能接进来。',
+    og_description: '手机遥控，电脑接电视播放。支持 Emby、Jellyfin、Plex、NAS 文件与 IPTV，另有 Apple TV / iOS 原生版。',
     nav_why: '为什么',
     nav_features: '功能',
-    nav_choose: '选购指南',
+    nav_apple: 'Apple TV / iOS',
     nav_guide: '使用指南',
     guide_path: 'guide/',
-    nav_appletv: 'Apple TV 版',
-    nav_download: '下载 <span class="nav-platform">macOS / Windows</span>',
-    hero_eyebrow: '把小主机变成客厅播放器 HTPC',
-    hero_title: '可能比<em>电视盒子</em><br>更好用',
-    hero_lead: '把闲置的 Windows 小主机或 Mac mini 接上电视。手机扫码即可选电影、拖进度、切字幕、调倍速。没有复杂的插件系统和电视端菜单。打开手机，找到想看的，剩下的交给接电视的电脑。',
-    btn_download_app: '下载 macOS / Windows <span class="free-badge">免费</span><span>↗</span>',
+    nav_download: '下载<span class="nav-platform">桌面版</span>',
+
+    hero_kicker: 'Windows & macOS 开源客厅播放器',
+    hero_title: '让闲置电脑，<br>接管<em>客厅电视</em>',
+    hero_lead: '把 Windows 小主机或 Mac mini 接上电视。手机扫码就能选片、拖进度、切字幕、调倍速——不用装手机 App，也不用再摸无线键鼠。',
+    btn_download_app: '<span>下载 macOS / Windows</span><span class="btn-meta">免费</span>' + ARROW_ICON,
+    btn_view_apple: 'Apple TV / iOS 版',
     btn_read_guide: '使用指南',
-    btn_view_appletv: 'Apple TV 版',
-    platform_win: 'Windows 10+',
-    platform_mac: 'macOS 13+',
-    platform_phone: '手机无需安装 App',
-    hero_tags_label: '支持的内容入口',
-    hero_tag_media_servers: 'Jellyfin / Emby / Plex',
-    hero_tag_local_files: '本地文件 / NFS',
-    hero_tag_network_shares: 'SMB / WebDAV',
-    hero_tag_iptv: 'IPTV',
-    hero_tag_dlna: 'DLNA',
-    hero_tag_online_video: 'B站 / 爱 / 优 / 腾',
-    signal_lan: '局域网已连接',
-    signal_room: '客厅播放器',
-    why_title: '客厅不该在自由和好用之间<br>二选一。',
-    why1_title: '电视盒子很省心，但不一定够自由',
-    why1_body: '想用电脑端软件、NAS、媒体服务器或自己的直播源时，电视盒子往往又多了一层限制。',
-    why2_title: '小主机很自由，但不该靠键盘鼠标',
-    why2_body: '电脑接电视能做很多事，问题是它原本不是为沙发上的选片、搜索和拖进度设计的。',
-    why3_title: 'TinyPlay 补上中间这一环',
-    why3_body: '手机给你现代、顺手的控制界面；小主机继续负责内容、播放和格式兼容。',
-    feature_content_eyebrow: '内容入口，都在手机里',
-    feature_content_title: '媒体库 & IPTV',
-    feature_content_desc: '从 Emby、Jellyfin、Plex 和文件夹中找片，或导入 M3U/M3U8 直播频道。选好以后，手机接着就是遥控器。',
-    content_showcase_label: 'TinyPlay 手机界面预览',
-    content_tabs_label: '选择界面预览',
-    content_tab_library: '媒体库',
-    content_tab_iptv: 'IPTV',
-    content_tab_remote: '遥控器',
-    feature_web_eyebrow: '手机控制在线视频',
-    feature_web_title: '在线视频',
-    feature_web_desc: '用手机控制电脑上的在线视频：选片、播放、调倍速，沙发上不用摸鼠标。',
-    feature_web_note: '* 仍需在电脑端登录账号；能看什么、能不能跳广告，取决于平台和你的会员。',
-    feature_dlna_eyebrow: '接收局域网投屏',
-    feature_dlna_title: 'DLNA 接收器',
-    feature_dlna_desc: '让这台接电视的电脑，出现在局域网应用的投屏设备列表里。',
-    feature_placeholder_label: '素材待补',
-    feature_web_placeholder: '在线视频控制界面',
-    feature_iptv_placeholder: 'IPTV 频道界面',
-    feature_dlna_placeholder: 'DLNA 投屏界面',
-    iptv_image_alt: 'TinyPlay 手机上的 IPTV 频道界面',
-    dlna_image_alt: '手机选择 TinyPlay 作为 DLNA 接收器',
-    online_video_image_alt: '手机控制电脑端在线视频播放',
+    spec_platforms_label: '运行环境',
+    spec_platforms_value: 'Windows 10+ · macOS 13+ · 手机浏览器即开即用',
+    spec_sources_label: '支持内容',
+    spec_sources_value: 'Emby / Jellyfin / Plex · 本地 / SMB / WebDAV / NFS · IPTV · DLNA · B站 / 爱 / 优 / 腾',
     hero_image_alt: '手机控制连接电视的电脑播放内容',
-    remote_image_alt: 'TinyPlay 手机遥控器界面',
+    hero_caption: '电脑经 HDMI 输出至电视，同一局域网内手机扫码即控',
+
+    why_title: '客厅不该在自由和顺手之间二选一',
+    why_lead: '用电脑接电视的短板从来不是性能或格式，而是沙发上的交互。',
+    why1_title: '电视盒子省心，但边界很死',
+    why1_body: '想接 NAS、自建媒体库、自定义直播源或电脑端软件时，封闭系统往往会多出一层又一层限制。',
+    why2_title: '小主机自由，但不适合键鼠操作',
+    why2_body: '电脑接电视几乎什么都能放，只是桌面系统原本就不是为躺在沙发上找片、搜索和拖进度设计的。',
+    why3_title: 'TinyPlay 补上中间这一环',
+    why3_body: '小主机继续负责内容、解码与格式兼容；手机浏览器直接提供现代、顺手的选片与遥控界面。',
+
+    feature_content_kicker: '手机浏览器界面',
+    feature_content_title: '选片、直播与遥控，都在同一个页面',
+    feature_content_desc: '接入 Emby、Jellyfin、Plex、NAS 文件夹或 M3U 直播源。选中想看的片子，手机直接切到遥控器。',
+    content_tabs_label: '选择界面预览',
+    content_showcase_label: 'TinyPlay 手机界面预览',
+    content_tab_library: '媒体库',
+    content_tab_library_desc: '海报墙、继续观看、全局搜索与剧集选集',
+    content_tab_iptv: 'IPTV 直播',
+    content_tab_iptv_desc: '导入 M3U / M3U8 频道列表与 EPG 节目单',
+    content_tab_remote: '遥控器',
+    content_tab_remote_desc: '拖拽进度、切音轨与字幕、调倍速与画面比例',
     library_image_alt: 'TinyPlay 手机媒体库界面',
-    flow_title: '三步，把 HDMI 用起来。',
-    flow1_title: '安装',
-    flow1_body: '在 Windows 小主机或 Mac 上运行 TinyPlay。',
-    flow2_title: '连接',
-    flow2_body: '添加媒体服务器或网络共享，让电脑通过 HDMI 连接电视。',
-    flow3_title: '开播',
-    flow3_body: '手机扫描二维码，选片、播放，坐回沙发。',
-    choose_title: '电视柜里，哪种设备更适合你？',
-    choose_lead: '没有绝对的赢家，只有不同的取舍。先看你已有的设备和最常做的事，再决定是否需要添置新设备。',
-    t_dimension: '维度',
-    t_col_nuc: 'Windows 小主机 / 笔记本',
-    t_col_mac: 'M 芯片 Mac mini',
-    t_col_atv: 'Apple TV 4K',
-    t_col_bluray: '专业蓝光播放器',
-    t_row_position: '核心定位',
-    t_position_nuc: '可扩展的电脑播放器',
-    t_position_mac: '电脑 + 播放器',
-    t_position_atv: '流媒体盒子',
-    t_position_bluray: '本地高规格播放专机',
-    t_row_docker: '下载 / Docker',
-    t_docker_nuc: '可用',
-    t_docker_mac: '可用',
-    t_docker_atv: '不适合',
-    t_docker_bluray: '可装下载类应用；Docker 通常不支持',
-    t_row_nas: '本地媒体 / NAS',
-    t_nas_nuc: '软件与格式选择多',
-    t_nas_mac: '软件选择多',
-    t_nas_atv: '通常依赖第三方 App',
-    t_nas_bluray: '本地播放是主场',
-    t_row_streaming: '流媒体',
-    t_streaming_nuc: '浏览器与桌面 App',
-    t_streaming_mac: '浏览器与桌面 App',
-    t_streaming_atv: '开箱即用',
-    t_streaming_bluray: '能力因应用而异',
-    t_row_hd_audio: '高清音频直通',
-    t_hd_audio_nuc: '看硬件、系统和设置',
-    t_hd_audio_mac: '不以源码直通见长',
-    t_hd_audio_atv: '不以本地高清直通见长',
-    t_hd_audio_bluray: '看型号与音频格式',
-    t_row_hdr: 'HDR / 杜比视界',
-    t_hdr_nuc: '看显卡、系统与播放器',
-    t_hdr_mac: '支持 HDR，具体能力取决于片源',
-    t_hdr_atv: '流媒体体验省心',
-    t_hdr_bluray: '本地影片体验取决于具体型号',
-    t_row_maintenance: '维护成本',
-    t_maintenance_nuc: '中到高',
-    t_maintenance_mac: '中',
-    t_maintenance_atv: '低',
-    t_maintenance_bluray: '低到中',
-    t_row_best_for: '最适合',
-    t_best_nuc: '已有电脑，希望自由配置',
-    t_best_mac: '希望电视柜里也是一台完整电脑',
-    t_best_atv: '流媒体优先、全家省心',
-    t_best_bluray: '本地影片优先，偏好专机',
-    v1_tag: '流媒体优先',
-    v1_body: '适合主要观看流媒体、希望全家上手简单的人。',
-    v2_tag: '已有电脑',
-    v2_title: 'Windows 小主机 / 笔记本',
-    v2_body: '如果已有可接电视的电脑，TinyPlay 是把它变成客厅播放器的一种方式。',
-    v3_tag: '兼顾日常',
-    v3_title: 'M 芯片 Mac mini',
-    v3_body: '播放、浏览、工作和家庭服务兼顾，适合想保留完整电脑体验的人。',
-    v4_tag: '本地播放优先',
-    v4_title: '专业蓝光播放器',
-    v4_body: '适合把本地影视播放作为主要用途、偏好独立影音设备的人。',
-    guide_note: '实际 HDR、Dolby Vision 与音频能力会随芯片、操作系统、驱动、播放器、片源封装和影音设备而变化，购买前请以具体设备规格为准。',
+    iptv_image_alt: 'TinyPlay 手机上的 IPTV 频道界面',
+    remote_image_alt: 'TinyPlay 手机遥控器界面',
+
+    feature_web_kicker: '桌面端专属能力',
+    feature_web_title: '手机控制电脑上的在线视频',
+    feature_web_desc: '用手机遥控电脑浏览器里的视频网站：编号选片、全屏、播放暂停、调音量和倍速，沙发上不用再起身摸鼠标。',
+    feature_web_note: '* 仍需在电脑端登录账号；能看什么、能不能跳广告，取决于平台和你的会员。',
+    online_video_image_alt: '手机控制电脑端在线视频播放',
+
+    feature_dlna_kicker: '局域网投屏',
+    feature_dlna_title: '内置 DLNA 接收器',
+    feature_dlna_desc: '让接在电视上的电脑直接出现在手机视频 App 的投屏设备列表里。习惯用原 App 找片？直接投过来，照样由 mpv 接管播放。',
+    dlna_image_alt: '手机选择 TinyPlay 作为 DLNA 接收器',
+
+    flow_title: '三步，把 HDMI 用起来',
+    flow1_title: '安装并运行',
+    flow1_body: '在接电视的 Windows 小主机或 Mac 上启动 TinyPlay，内置 mpv 开箱即用。',
+    flow2_title: '接入内容源',
+    flow2_body: '添加 Emby / Jellyfin / Plex，或直接通过目录选择器浏览本地与 NAS 共享文件夹。',
+    flow3_title: '扫码开播',
+    flow3_body: '手机扫描桌面二维码即可配对，选片、播放、切字幕，安心坐回沙发。',
+
+    apple_kicker: 'Apple 生态原生版',
+    apple_title: '也在 Apple TV、iPhone 与 iPad 上',
+    apple_cta_btn: '<span>获取 Apple TV / iOS 版</span>' + ARROW_ICON,
+    apple_tv_title: 'Apple TV',
+    apple_tv_body: '独立原生客厅播放器。兼容片源优先走 Apple 系统原生播放路径，照顾杜比视界等显示能力，同样支持手机扫码遥控。核心播放与遥控免费，仅非 1× 倍速为一次性买断，无订阅。',
+    apple_ios_title: 'iPhone & iPad',
+    apple_ios_tag: '已上线 App Store',
+    apple_ios_body: '既是随身原生播放器——直连 Emby、Jellyfin、Plex、SMB / WebDAV 与系统「文件」，支持画中画；也能作为电脑版与 Apple TV 版的原生遥控器，支持锁屏与灵动岛实时活动。',
+    apple_footnote: '同一 App Store 应用（TinyPlay - 视频播放器），一次获取即可在 Apple TV、iPhone 与 iPad 上使用。',
+
     download_title: '让那台小主机，<br>今晚就接管电视。',
-    download_platforms: 'Windows 10+ / macOS 13+ / tvOS 18+',
-    download_atv_title: 'Apple TV 版',
-    footer_tagline: 'Turn the little box into the big screen.',
-    footer_license: 'GPL-3.0 License',
-    appletv_modal_title: 'TinyPlay - Video Remote',
-    appletv_modal_subtitle: 'for Apple TV',
-    appletv_modal_body: '支持多种视频格式与杜比视界，手机即可遥控。',
-    appletv_modal_steps_title: '如何安装',
-    appletv_modal_step1: '在 Apple TV 上打开 App Store',
-    appletv_modal_step2: '搜索 <kbd>TinyPlay - Video Remote</kbd>',
-    appletv_modal_step3: '下载安装',
-    appletv_modal_region_body: '暂未在中国大陆区域上架，可切换至其他区 Apple ID 后搜索安装。',
-    appletv_modal_open_store: '打开 App Store',
-    appletv_modal_close: '知道了',
-    appletv_modal_close_aria: '关闭',
+    download_sub: '免费开源 · Windows 10+ / macOS 13+ · 手机无需安装 App',
+    footer_tagline: '把闲置小主机变成客厅播放器',
+    footer_license: 'GPL-3.0',
 
-    guide_page_title: '使用指南 — TinyPlay',
-    guide_meta_description: 'TinyPlay 使用指南：已有媒体服务器、播放本地与网络文件，或搭建一个媒体库，从适合你的方式开始。',
-    guide_back_home: '← 返回首页',
-    guide_doc_label: 'TINYPLAY 文档',
-    guide_toc_title: '目录',
-    guide_eyebrow: 'GETTING STARTED',
-    guide_title: '使用指南',
-    guide_lead: '无论你已经在用 NAS，还是只想播放电脑里的一个文件夹，都能很快让 TinyPlay 跑起来。先找到和你当前情况最接近的一项。',
-
-    guide_nav1_tag: '情况一',
-    guide_nav1_title: '已有媒体服务器',
-    guide_nav1_desc: '已经在用 Emby、Jellyfin 或 Plex，直接连接。',
-    guide_nav2_tag: '情况二',
-    guide_nav2_title: '播放本地与网络文件',
-    guide_nav2_desc: '跳过服务器，直接播放本机或局域网文件。',
-    guide_nav3_tag: '情况三',
-    guide_nav3_title: '想要媒体库',
-    guide_nav3_desc: '还没有服务器？搭一个最简单的。',
-    guide_nav4_tag: '延伸阅读',
-    guide_nav4_title: '设备怎么选',
-    guide_nav4_desc: '比较电脑、Apple TV 和专业蓝光播放器的取舍。',
-
-    guide_s1_eyebrow: 'ALREADY HAVE A SERVER',
-    guide_s1_title: '已经熟悉 NAS 或媒体服务器',
-    guide_s1_body: '如果你的 NAS 或电脑上已经在运行 Emby、Jellyfin 或 Plex，不需要额外准备：打开 TinyPlay，在“添加内容源”中选择对应类型，填入地址、端口与账号即可。媒体库会照常以海报墙形式呈现，选集、搜索、最近观看与续播都会正常工作。',
-    guide_s1_callout_title: '国产 NAS 用户请注意',
-    guide_s1_callout_body: '如果你使用的是<b>极空间</b>，其自带的媒体服务功能兼容 Emby 接口协议，添加内容源时选择「Emby」类型即可。',
-
-    guide_s2_eyebrow: 'PLAY LOCAL AND NETWORK FILES',
-    guide_s2_title: '不需要媒体库，直接播放本地与网络文件',
-    guide_s2_body: '如果你暂时不打算搭建媒体服务器，可以直接添加本地文件夹、已挂载目录、SMB 或 WebDAV 共享。连通后，用手机浏览并选择要作为起点的文件夹；之后就能按目录浏览和播放。遥控器照常支持暂停、进度、字幕、音轨和倍速，只是没有海报、剧集信息与续播记录。',
-    guide_os_mac: 'macOS',
-    guide_os_mac_local_title: '播放本机目录',
-    guide_os_mac_local_body: '选择「本地文件夹」，再在目录选择器里浏览这台 Mac 上的文件夹；也可以先用「访达 → 前往 → 连接服务器」挂载 NAS 共享后再选择它。',
-    guide_os_mac_smb_title: '直接播放 NAS 共享',
-    guide_os_mac_smb_body: '选择「SMB 共享」，填写共享地址与账号密码；连接成功后，直接在 TinyPlay 中选择要浏览的共享和文件夹。',
-    guide_os_win: 'Windows',
-    guide_os_win_local_title: '播放本机目录',
-    guide_os_win_local_body: '选择「本地文件夹」，再在目录选择器里浏览任意磁盘；也可以先在“此电脑”中映射网络驱动器，再选择映射后的目录。',
-    guide_os_win_smb_title: '直接播放 NAS 共享',
-    guide_os_win_smb_body: '选择「SMB 共享」，填写共享地址与账号密码；连接成功后，在 TinyPlay 中选择共享和起始文件夹，无需先映射驱动器。',
-
-    guide_s3_eyebrow: 'WANT A MEDIA LIBRARY',
-    guide_s3_title: '想要媒体库体验，但还没有服务器',
-    guide_s3_body: '如果你想要完整的媒体库海报墙、剧集选集与续播体验，最简单的办法是先搭建一个媒体服务器，再用 TinyPlay 连接它。',
-    guide_wall_image_alt: '媒体库海报墙概念示意：电影和剧集封面以网格方式排列',
-    guide_wall_label: '先弄清一个词：影音墙',
-    guide_wall_title: '把电影、剧集和继续观看，按封面整齐排在一起。',
-    guide_wall_body: '它不是播放文件的必需条件：直接浏览文件夹更快。但接入 Emby、Jellyfin 或 Plex 后，TinyPlay 可以按封面浏览内容，并提供剧集、搜索和继续观看等信息。',
-    guide_wall_note: '概念示意图；实际界面以产品截图为准。',
-    guide_reco_tag: '中文用户推荐',
-    guide_reco_title: 'Jellyfin',
-    guide_reco_body: '完全免费开源，官方提供一条命令即可运行的 Docker 镜像，中文资料与社区齐全，且无需注册海外账号，在国内网络环境下也能正常使用。群晖、威联通、极空间等主流 NAS 系统大多也已提供一键安装的 Jellyfin 套件。搭建完成后，在 TinyPlay 中选择「Jellyfin」类型添加内容源即可。',
-
-    guide_cta_title: '准备好了吗？',
-    guide_cta_body: '下载 TinyPlay，几分钟内就能把那台小主机接管电视。',
-    guide_cta_button: '下载 macOS / Windows',
+    apple_modal_title: 'TinyPlay - 视频播放器',
+    apple_modal_subtitle: 'Apple TV · iPhone · iPad',
+    apple_modal_body: '同一个 App Store 应用，同时支持 Apple TV 客厅播放，以及 iPhone / iPad 本机播放与原生遥控（支持锁屏与灵动岛实时活动）。',
+    apple_modal_steps_title: '如何获取',
+    apple_modal_step1: '在 iPhone、iPad 或 Apple TV 上打开 App Store',
+    apple_modal_step2: '搜索 <kbd>TinyPlay - 视频播放器</kbd>（或英文名 <kbd>TinyPlay - Video Player</kbd>）',
+    apple_modal_step3: '免费下载核心功能，按需在应用内一次性解锁非 1× 倍速',
+    apple_modal_region_body: '暂未在中国大陆区 App Store 上架，可切换至其他区 Apple ID 后搜索安装。',
+    apple_modal_open_store: '<span>打开 App Store</span>' + ARROW_ICON,
+    apple_modal_close: '知道了',
+    apple_modal_close_aria: '关闭',
   };
+
   messages[EN] = {
-    page_title: 'TinyPlay — Let an idle PC take over the TV',
-    meta_description: 'TinyPlay turns an idle Windows PC or Mac into a phone-controlled TV player for Jellyfin, NAS folders, IPTV, and more.',
-    og_title: 'TinyPlay — Let an idle PC take over the TV',
-    og_description: 'Control the computer connected to your TV from your phone. Bring Jellyfin, NAS folders, and IPTV together.',
+    page_title: 'TinyPlay — Turn an idle PC into a living-room player',
+    meta_description: 'TinyPlay turns a spare Windows PC or Mac connected to your TV into a phone-controlled player for Emby, Jellyfin, Plex, NAS folders, IPTV, and online video. Also available natively on Apple TV and iOS.',
+    og_title: 'TinyPlay — Turn an idle PC into a living-room player',
+    og_description: 'Control the computer connected to your TV from your phone browser. Works with Emby, Jellyfin, Plex, NAS folders, and IPTV — plus native apps for Apple TV and iOS.',
     nav_why: 'Why',
     nav_features: 'Features',
-    nav_choose: 'Buying guide',
-    nav_guide: 'Getting started',
+    nav_apple: 'Apple TV / iOS',
+    nav_guide: 'Guide',
     guide_path: 'guide/en/',
-    nav_appletv: 'Apple TV',
-    nav_download: 'Download <span class="nav-platform">macOS / Windows</span>',
-    hero_eyebrow: 'TURN A MINI PC INTO AN HTPC',
-    hero_title: 'Maybe better than<br><em>a streaming box.</em>',
-    hero_lead: 'Connect a spare Windows PC or Mac mini to your TV. Scan the QR code to browse, seek, switch subtitles, and change playback speed. No plugin maze, no TV-first menus. Find what you want on your phone and let the PC handle playback.',
-    btn_download_app: 'Download macOS / Windows <span class="free-badge">FREE</span><span>↗</span>',
+    nav_download: 'Download',
+
+    hero_kicker: 'Open-source living-room player for Windows & macOS',
+    hero_title: 'Turn an idle PC into a<br><em>living-room player</em>',
+    hero_lead: 'Plug a spare Windows mini PC or Mac mini into your TV. Scan a QR code on your phone to browse, seek, switch subtitles, and change playback speed — no phone app, no couch keyboard.',
+    btn_download_app: '<span>Download macOS / Windows</span><span class="btn-meta">Free</span>' + ARROW_ICON,
+    btn_view_apple: 'Apple TV / iOS',
     btn_read_guide: 'Getting started',
-    btn_view_appletv: 'Apple TV',
-    platform_win: 'Windows 10+',
-    platform_mac: 'macOS 13+',
-    platform_phone: 'No app needed on your phone',
-    hero_tags_label: 'Supported content entry points',
-    hero_tag_media_servers: 'Jellyfin / Emby / Plex',
-    hero_tag_local_files: 'Local files / NFS',
-    hero_tag_network_shares: 'SMB / WebDAV',
-    hero_tag_iptv: 'IPTV',
-    hero_tag_dlna: 'DLNA',
-    hero_tag_online_video: 'YouTube / Netflix',
-    signal_lan: 'Connected on LAN',
-    signal_room: 'Living-room player',
-    why_title: 'The living room should not make you choose<br>between freedom and ease.',
-    why1_title: 'TV boxes are simple, but not always flexible',
-    why1_body: 'When you want desktop software, NAS folders, media servers, or your own live sources, a TV box can become one limitation too many.',
-    why2_title: 'Mini PCs are flexible, but should not need a keyboard and mouse',
-    why2_body: 'A computer connected to the TV can do a lot. It just was not designed to browse, search, and drag through playback from the couch.',
-    why3_title: 'TinyPlay fills the gap',
-    why3_body: 'Your phone gives you a modern, familiar control surface. Your mini PC keeps handling content, playback, and format compatibility.',
-    feature_content_eyebrow: 'YOUR CONTENT, ONE PHONE',
-    feature_content_title: 'Library & IPTV',
-    feature_content_desc: 'Find something through Emby, Jellyfin, Plex, or your folders, or bring in live channels with an M3U/M3U8 playlist. Once you choose, your phone becomes the remote.',
-    content_showcase_label: 'TinyPlay phone interface preview',
-    content_tabs_label: 'Choose an interface preview',
-    content_tab_library: 'Library',
-    content_tab_iptv: 'IPTV',
-    content_tab_remote: 'Remote',
-    feature_web_eyebrow: 'CONTROL ONLINE VIDEO FROM YOUR PHONE',
-    feature_web_title: 'Online video',
-    feature_web_desc: 'Control online video on the computer from your phone — pick something to watch, play or pause, and change speed without reaching for the mouse.',
-    feature_web_note: '* You still sign in on the computer. What you can watch and whether ads can be skipped depend on the platform and your subscription.',
-    feature_dlna_eyebrow: 'RECEIVE LAN CASTING',
-    feature_dlna_title: 'DLNA receiver',
-    feature_dlna_desc: 'Make the computer connected to your TV appear in the casting list of DLNA-capable apps on your LAN.',
-    feature_placeholder_label: 'ARTWORK TO COME',
-    feature_web_placeholder: 'Online-video control interface',
-    feature_iptv_placeholder: 'IPTV channel interface',
-    feature_dlna_placeholder: 'DLNA casting interface',
-    iptv_image_alt: 'TinyPlay IPTV channel interface on a phone',
-    dlna_image_alt: 'A phone selecting TinyPlay as a DLNA receiver',
-    online_video_image_alt: 'A phone controlling online video on a computer',
+    spec_platforms_label: 'Platforms',
+    spec_platforms_value: 'Windows 10+ · macOS 13+ · Runs in your phone browser',
+    spec_sources_label: 'Sources',
+    spec_sources_value: 'Emby / Jellyfin / Plex · Local / SMB / WebDAV / NFS · IPTV · DLNA · YouTube / Netflix',
     hero_image_alt: 'A phone controlling content played by a computer connected to a TV',
-    remote_image_alt: 'TinyPlay phone remote interface',
+    hero_caption: 'HDMI from your computer to the TV — controlled over your local Wi-Fi from any phone browser',
+
+    why_title: 'You should not have to choose between freedom and ease',
+    why_lead: 'The problem with a PC behind the TV was never playback power — it was couch ergonomics.',
+    why1_title: 'TV boxes are easy, until you hit a wall',
+    why1_body: 'As soon as you want NAS folders, self-hosted libraries, your own IPTV playlist, or desktop software, locked-down boxes get in the way.',
+    why2_title: 'Mini PCs are flexible, not couch-friendly',
+    why2_body: 'A computer connected to the TV can play almost anything, but desktop UI was never meant for searching and scrubbing from the sofa.',
+    why3_title: 'TinyPlay fills the gap',
+    why3_body: 'Your mini PC keeps handling playback and format compatibility. Your phone browser gives you a fast, modern remote.',
+
+    feature_content_kicker: 'Phone browser interface',
+    feature_content_title: 'Library, live TV, and remote in one place',
+    feature_content_desc: 'Connect Emby, Jellyfin, Plex, NAS folders, or an M3U playlist. Pick something to watch and your phone turns straight into the remote.',
+    content_tabs_label: 'Choose an interface preview',
+    content_showcase_label: 'TinyPlay phone interface preview',
+    content_tab_library: 'Library',
+    content_tab_library_desc: 'Poster wall, continue watching, global search, and episode picker',
+    content_tab_iptv: 'IPTV live TV',
+    content_tab_iptv_desc: 'M3U / M3U8 channel playlists with optional XMLTV program guides',
+    content_tab_remote: 'Remote',
+    content_tab_remote_desc: 'Scrub playback, switch audio & subtitles, adjust speed and aspect ratio',
     library_image_alt: 'TinyPlay phone media-library interface',
-    flow_title: 'Three steps to put that HDMI port to work.',
-    flow1_title: 'Install',
-    flow1_body: 'Run TinyPlay on your Windows mini PC or Mac.',
-    flow2_title: 'Connect',
-    flow2_body: 'Add a media server or network share, and plug the computer into your TV over HDMI.',
-    flow3_title: 'Play',
-    flow3_body: 'Scan the QR code on your phone, pick something, and sit back down.',
-    choose_title: 'Which box actually belongs in your TV stand?',
-    choose_lead: 'There is no single winner, only different trade-offs. Start with what you already own and what you use it for before buying another device.',
-    t_dimension: 'Dimension',
-    t_col_nuc: 'Windows mini PC / laptop',
-    t_col_mac: 'M-series Mac mini',
-    t_col_atv: 'Apple TV 4K',
-    t_col_bluray: 'Professional Blu-ray media player',
-    t_row_position: 'Core role',
-    t_position_nuc: 'Configurable computer player',
-    t_position_mac: 'Computer + player',
-    t_position_atv: 'Streaming box',
-    t_position_bluray: 'Purpose-built local high-spec player',
-    t_row_docker: 'Downloads / Docker',
-    t_docker_nuc: 'Possible',
-    t_docker_mac: 'Possible',
-    t_docker_atv: 'Not suited',
-    t_docker_bluray: 'Download apps often possible; Docker usually not supported',
-    t_row_nas: 'Local media / NAS',
-    t_nas_nuc: 'Wide software and format choice',
-    t_nas_mac: 'Wide software choice',
-    t_nas_atv: 'Usually needs a third-party app',
-    t_nas_bluray: 'Built for local playback',
-    t_row_streaming: 'Streaming',
-    t_streaming_nuc: 'Browser & desktop apps',
-    t_streaming_mac: 'Browser & desktop apps',
-    t_streaming_atv: 'Works out of the box',
-    t_streaming_bluray: 'Depends on the apps',
-    t_row_hd_audio: 'HD audio passthrough',
-    t_hd_audio_nuc: 'Depends on hardware, OS, and setup',
-    t_hd_audio_mac: 'Not known for bitstreaming',
-    t_hd_audio_atv: 'Not known for local HD passthrough',
-    t_hd_audio_bluray: 'Depends on model and format',
-    t_row_hdr: 'HDR / Dolby Vision',
-    t_hdr_nuc: 'Depends on GPU, OS, and player',
-    t_hdr_mac: 'HDR support varies with the media',
-    t_hdr_atv: 'Convenient for streaming',
-    t_hdr_bluray: 'Local-media experience varies by model',
-    t_row_maintenance: 'Upkeep',
-    t_maintenance_nuc: 'Medium to high',
-    t_maintenance_mac: 'Medium',
-    t_maintenance_atv: 'Low',
-    t_maintenance_bluray: 'Low to medium',
-    t_row_best_for: 'Best for',
-    t_best_nuc: 'You already have a computer and want flexible setup',
-    t_best_mac: 'You want the TV stand to also hold a full computer',
-    t_best_atv: 'Streaming-first, low-maintenance for the whole family',
-    t_best_bluray: 'Local media first, with a dedicated device',
-    v1_tag: 'Streaming first',
-    v1_body: 'For people who mostly stream and want the whole household to get started easily.',
-    v2_tag: 'Already own a computer',
-    v2_title: 'Windows mini PC / laptop',
-    v2_body: 'If you already have a computer that can connect to the TV, TinyPlay is one way to turn it into a living-room player.',
-    v3_tag: 'Everyday computing too',
-    v3_title: 'M-series Mac mini',
-    v3_body: 'Playback, browsing, work, and home services together — for people who want to keep a full computer.',
-    v4_tag: 'Local media first',
-    v4_title: 'Professional Blu-ray media player',
-    v4_body: 'For people whose main use is local-media playback and who prefer a dedicated device.',
-    guide_note: 'Actual HDR, Dolby Vision, and audio capabilities vary by chip, OS, driver, player, source container, and AV equipment. Check your exact hardware’s specs before buying.',
+    iptv_image_alt: 'TinyPlay IPTV channel interface on a phone',
+    remote_image_alt: 'TinyPlay phone remote interface',
+
+    feature_web_kicker: 'Desktop exclusive',
+    feature_web_title: 'Control online video from the couch',
+    feature_web_desc: 'Navigate video websites running on your computer from your phone: pick thumbnails by hint code, toggle fullscreen, adjust volume, and change playback speed without reaching for a mouse.',
+    feature_web_note: '* You still sign in on the computer. What you can watch and whether ads can be skipped depend on the platform and your subscription.',
+    online_video_image_alt: 'A phone controlling online video on a computer',
+
+    feature_dlna_kicker: 'LAN casting',
+    feature_dlna_title: 'Built-in DLNA receiver',
+    feature_dlna_desc: 'Make the computer connected to your TV show up in the cast menu of DLNA-capable apps on your network. Cast straight from apps you already use while mpv handles playback.',
+    dlna_image_alt: 'A phone selecting TinyPlay as a DLNA receiver',
+
+    flow_title: 'Three steps to put that HDMI port to work',
+    flow1_title: 'Install and launch',
+    flow1_body: 'Run TinyPlay on the Windows mini PC or Mac plugged into your TV — mpv is bundled.',
+    flow2_title: 'Add your sources',
+    flow2_body: 'Connect Emby, Jellyfin, or Plex, or browse local drives and NAS shares with the folder picker.',
+    flow3_title: 'Scan and play',
+    flow3_body: 'Scan the QR code from your phone to pair, pick a show, and sit back down.',
+
+    apple_kicker: 'Native Apple apps',
+    apple_title: 'Also on Apple TV, iPhone & iPad',
+    apple_cta_btn: '<span>Get Apple TV / iOS</span>' + ARROW_ICON,
+    apple_tv_title: 'Apple TV',
+    apple_tv_body: 'A standalone living-room player that keeps compatible video on Apple’s native playback path to prioritize Dolby Vision, with the same phone remote. Core player and remote are free; only playback speed beyond 1× is an optional one-time unlock — no subscription.',
+    apple_ios_title: 'iPhone & iPad',
+    apple_ios_tag: 'Available on the App Store',
+    apple_ios_body: 'Both a native local player — connecting Emby, Jellyfin, Plex, SMB / WebDAV, and Files with Picture in Picture — and a native remote with Lock Screen & Dynamic Island Live Activities for your desktop or Apple TV.',
+    apple_footnote: 'One universal App Store download (TinyPlay - Video Player) works across Apple TV, iPhone, and iPad.',
+
     download_title: 'Let that mini PC<br>take over the TV tonight.',
-    download_platforms: 'Windows 10+ / macOS 13+ / tvOS 18+',
-    download_atv_title: 'Apple TV',
+    download_sub: 'Free & open source · Windows 10+ / macOS 13+ · No phone app required',
     footer_tagline: 'Turn the little box into the big screen.',
-    footer_license: 'GPL-3.0 License',
-    appletv_modal_title: 'TinyPlay - Video Remote',
-    appletv_modal_subtitle: 'for Apple TV',
-    appletv_modal_body: 'Supports a wide range of video formats and Dolby Vision, with phone remote control.',
-    appletv_modal_steps_title: 'How to install',
-    appletv_modal_step1: 'Open the App Store on your Apple TV',
-    appletv_modal_step2: 'Search for <kbd>TinyPlay - Video Remote</kbd>',
-    appletv_modal_step3: 'Download and install',
-    appletv_modal_region_body: 'Not yet available in mainland China. Switch to another region Apple ID, then search and install.',
-    appletv_modal_open_store: 'Open App Store',
-    appletv_modal_close: 'Got it',
-    appletv_modal_close_aria: 'Close',
+    footer_license: 'GPL-3.0',
 
-    guide_page_title: 'Getting Started — TinyPlay',
-    guide_meta_description: 'A TinyPlay getting-started guide for existing media servers, local and network file playback, and setting up a media library.',
-    guide_back_home: '← Back to home',
-    guide_doc_label: 'TINYPLAY DOCS',
-    guide_toc_title: 'Contents',
-    guide_eyebrow: 'GETTING STARTED',
-    guide_title: 'Getting started',
-    guide_lead: 'Whether you already use a NAS or only want to play one folder from your computer, TinyPlay can be running quickly. Start with the situation closest to yours.',
-
-    guide_nav1_tag: 'Situation one',
-    guide_nav1_title: 'Already have a media server',
-    guide_nav1_desc: 'Running Emby, Jellyfin, or Plex already — just connect.',
-    guide_nav2_tag: 'Situation two',
-    guide_nav2_title: 'Play local and network files',
-    guide_nav2_desc: 'Skip the server and play local or LAN files directly.',
-    guide_nav3_tag: 'Situation three',
-    guide_nav3_title: 'Want a media library',
-    guide_nav3_desc: 'No server yet? Stand up the simplest one.',
-    guide_nav4_tag: 'Further reading',
-    guide_nav4_title: 'Which device fits?',
-    guide_nav4_desc: 'Compare computers, Apple TV, and professional Blu-ray media players.',
-
-    guide_s1_eyebrow: 'ALREADY HAVE A SERVER',
-    guide_s1_title: 'Already comfortable with a NAS or media server',
-    guide_s1_body: 'If Emby, Jellyfin, or Plex is already running on your NAS or computer, there’s nothing extra to prepare: open TinyPlay, choose the matching type under “Add Media Source,” and enter the address, port, and credentials. Your library appears as the familiar poster wall, with episodes, search, resume, and recently-watched all working as expected.',
-    guide_s1_callout_title: 'Note for Chinese NAS users',
-    guide_s1_callout_body: 'For 极空间, use the <b>Emby</b> type.',
-
-    guide_s2_eyebrow: 'PLAY LOCAL AND NETWORK FILES',
-    guide_s2_title: 'No media library needed — just play local and network files',
-    guide_s2_body: 'If you are not ready to run a media server, add a local folder, mounted path, SMB share, or WebDAV share directly. Once connected, browse from your phone and choose the folder to start from; then browse and play by folder. The remote still gives you pause, seek, subtitles, audio tracks, and speed — you simply will not get posters, episode metadata, or resume history.',
-    guide_os_mac: 'macOS',
-    guide_os_mac_local_title: 'Playing a folder on this Mac',
-    guide_os_mac_local_body: 'Choose “Local folder”, then browse this Mac in the folder picker. You can also mount a NAS share first with Finder → Go → Connect to Server, then choose it there.',
-    guide_os_mac_smb_title: 'Playing a NAS share directly',
-    guide_os_mac_smb_body: 'Choose “SMB share”, enter the share address and credentials, then choose the share and folder inside TinyPlay after it connects.',
-    guide_os_win: 'Windows',
-    guide_os_win_local_title: 'Playing a folder on this PC',
-    guide_os_win_local_body: 'Choose “Local folder”, then browse any drive in the folder picker. You can also map a NAS share in This PC first, then choose the mapped folder.',
-    guide_os_win_smb_title: 'Playing a NAS share directly',
-    guide_os_win_smb_body: 'Choose “SMB share”, enter the share address and credentials, then choose the share and starting folder inside TinyPlay — no drive mapping required.',
-
-    guide_s3_eyebrow: 'WANT A MEDIA LIBRARY',
-    guide_s3_title: 'Want a media library, but do not have a server yet',
-    guide_s3_body: 'For a library with posters, episode browsing, and resume, the simplest route is to stand up a media server first, then point TinyPlay at it.',
-    guide_wall_image_alt: 'A media-library poster-wall concept with films and TV shows arranged in a grid',
-    guide_wall_label: 'First, one term: a poster wall',
-    guide_wall_title: 'Your films, episodes, and continue-watching queue, organised by cover art.',
-    guide_wall_body: 'It is not required to play files — browsing a folder is faster. But when you connect Emby, Jellyfin, or Plex, TinyPlay can present content by cover art with episode browsing, search, and continue-watching information.',
-    guide_wall_note: 'Concept illustration; see product screenshots for the actual interface.',
-    guide_reco_tag: 'Recommended',
-    guide_reco_title: 'Plex',
-    guide_reco_body: 'The most widely supported option in North America, with a mature phone and TV app ecosystem and a Docker image that can be launched with a one-line command. TinyPlay’s own player handles the actual playback, so a Plex Pass isn’t required for anything TinyPlay uses. Once it’s running, add it in TinyPlay as a “Plex” type server.',
-
-    guide_cta_title: 'Ready when you are.',
-    guide_cta_body: 'Download TinyPlay and let that mini PC take over the TV in minutes.',
-    guide_cta_button: 'Download macOS / Windows',
+    apple_modal_title: 'TinyPlay - Video Player',
+    apple_modal_subtitle: 'Apple TV · iPhone · iPad',
+    apple_modal_body: 'One App Store app for native Apple TV playback, plus native iPhone & iPad playback and remote control with Lock Screen & Dynamic Island Live Activities.',
+    apple_modal_steps_title: 'How to get it',
+    apple_modal_step1: 'Open the App Store on your iPhone, iPad, or Apple TV',
+    apple_modal_step2: 'Search for <kbd>TinyPlay - Video Player</kbd> or use the link below',
+    apple_modal_step3: 'Download free; unlock playback speed beyond 1× with an optional one-time purchase',
+    apple_modal_region_body: 'Not yet available in mainland China. Switch to another region Apple ID, then search and install.',
+    apple_modal_open_store: '<span>Open App Store</span>' + ARROW_ICON,
+    apple_modal_close: 'Done',
+    apple_modal_close_aria: 'Close',
   };
 
   var STORAGE_KEY = 'tinyplay_site_lang';
+  var APPLE_STORE_URL = 'https://apps.apple.com/app/id6788041703';
 
-  // A valid ?lang= value is intentional for shareable links, so it wins over
-  // a previous toggle choice stored by the browser.
   function languageFromURL() {
     var value = null;
     try { value = new URLSearchParams(window.location.search).get('lang'); } catch (e) {}
@@ -466,57 +251,58 @@
   }
   window.toggleSiteLang = toggleSiteLang;
 
+  /* ---- Apple TV / iOS Modal ---- */
   var lastFocusedElement = null;
-  var APPLETV_STORE_URL = 'https://apps.apple.com/app/tinyplay-video-remote/id6788041703';
 
-  function appleTvFocusables() {
-    var card = document.querySelector('#appletv-modal-backdrop .atv-modal');
+  function modalFocusables() {
+    var card = document.querySelector('#apple-modal-backdrop .apple-modal');
     if (!card) return [];
     return Array.prototype.slice.call(
       card.querySelectorAll('a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])')
     ).filter(function (el) {
       if (el.hasAttribute('disabled') || el.getAttribute('aria-hidden') === 'true') return false;
-      // fixed/absolute modal controls may report null offsetParent
       return !!(el.offsetWidth || el.offsetHeight || el.getClientRects().length);
     });
   }
 
-  function openAppleTvModal(event) {
+  function openAppleModal(event) {
     if (event) event.preventDefault();
     lastFocusedElement = document.activeElement;
     document.body.classList.add('modal-open');
-    document.getElementById('appletv-modal-backdrop').classList.remove('hidden');
-    var store = document.getElementById('appletv-modal-store');
-    if (store) store.setAttribute('href', APPLETV_STORE_URL);
-    var focusables = appleTvFocusables();
-    var preferred = document.getElementById('appletv-modal-close') || focusables[0];
+    var backdrop = document.getElementById('apple-modal-backdrop');
+    if (backdrop) backdrop.classList.remove('hidden');
+    var store = document.getElementById('apple-modal-store');
+    if (store) store.setAttribute('href', APPLE_STORE_URL);
+    var focusables = modalFocusables();
+    var preferred = document.getElementById('apple-modal-close') || focusables[0];
     if (preferred && typeof preferred.focus === 'function') preferred.focus();
   }
-  window.openAppleTvModal = openAppleTvModal;
+  window.openAppleModal = openAppleModal;
 
-  function closeAppleTvModal() {
-    document.getElementById('appletv-modal-backdrop').classList.add('hidden');
+  function closeAppleModal() {
+    var backdrop = document.getElementById('apple-modal-backdrop');
+    if (backdrop) backdrop.classList.add('hidden');
     document.body.classList.remove('modal-open');
     if (lastFocusedElement && typeof lastFocusedElement.focus === 'function') lastFocusedElement.focus();
     lastFocusedElement = null;
   }
-  window.closeAppleTvModal = closeAppleTvModal;
+  window.closeAppleModal = closeAppleModal;
 
-  function onAppleTvBackdropClick(event) {
-    if (event.target.id === 'appletv-modal-backdrop') closeAppleTvModal();
+  function onAppleBackdropClick(event) {
+    if (event.target.id === 'apple-modal-backdrop') closeAppleModal();
   }
-  window.onAppleTvBackdropClick = onAppleTvBackdropClick;
+  window.onAppleBackdropClick = onAppleBackdropClick;
 
   document.addEventListener('keydown', function (event) {
-    var backdrop = document.getElementById('appletv-modal-backdrop');
+    var backdrop = document.getElementById('apple-modal-backdrop');
     if (!backdrop || backdrop.classList.contains('hidden')) return;
     if (event.key === 'Escape') {
       event.preventDefault();
-      closeAppleTvModal();
+      closeAppleModal();
       return;
     }
     if (event.key !== 'Tab') return;
-    var focusables = appleTvFocusables();
+    var focusables = modalFocusables();
     if (!focusables.length) {
       event.preventDefault();
       return;
@@ -537,45 +323,33 @@
     }
   });
 
+  /* ---- Interactive Screen Deck (Click Tabs or Side Phones — No Scroll Hijack) ---- */
   document.addEventListener('DOMContentLoaded', function () {
     applyLang(detectLang());
-    document.querySelectorAll('.content-showcase').forEach(function (showcase) {
-      var section = showcase.closest('.feature-section--content');
-      var buttons = section ? section.querySelectorAll('[data-content-screen]') : [];
+    document.querySelectorAll('.feature--screens').forEach(function (section) {
+      var deck = section.querySelector('.screen-deck');
+      var tabs = section.querySelectorAll('[data-content-screen]');
+      var cards = section.querySelectorAll('[data-screen-card]');
+      if (!deck) return;
 
       function setActiveScreen(screen) {
-        showcase.setAttribute('data-active-screen', screen);
-        buttons.forEach(function (item) {
-          item.setAttribute('aria-pressed', item.getAttribute('data-content-screen') === screen ? 'true' : 'false');
+        deck.setAttribute('data-active-screen', screen);
+        tabs.forEach(function (tab) {
+          tab.setAttribute('aria-selected', tab.getAttribute('data-content-screen') === screen ? 'true' : 'false');
         });
       }
 
-      buttons.forEach(function (button) {
-        button.addEventListener('click', function () {
-          setActiveScreen(button.getAttribute('data-content-screen'));
+      tabs.forEach(function (tab) {
+        tab.addEventListener('click', function () {
+          setActiveScreen(tab.getAttribute('data-content-screen'));
         });
       });
 
-      function updateOnScroll() {
-        if (!section || window.innerWidth <= 900) return;
-        var rect = section.getBoundingClientRect();
-        var scrollRange = Math.max(1, section.offsetHeight - window.innerHeight);
-        var progress = Math.min(1, Math.max(0, -rect.top / scrollRange));
-        var screens = ['library', 'iptv', 'remote'];
-        setActiveScreen(screens[Math.min(screens.length - 1, Math.floor(progress * screens.length))]);
-      }
-
-      var scrollQueued = false;
-      window.addEventListener('scroll', function () {
-        if (scrollQueued) return;
-        scrollQueued = true;
-        window.requestAnimationFrame(function () {
-          scrollQueued = false;
-          updateOnScroll();
+      cards.forEach(function (card) {
+        card.addEventListener('click', function () {
+          setActiveScreen(card.getAttribute('data-screen-card'));
         });
-      }, { passive: true });
-      window.addEventListener('resize', updateOnScroll);
-      updateOnScroll();
+      });
     });
   });
 })();

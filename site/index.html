@@ -3,243 +3,341 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="TinyPlay：让闲置 Windows PC 或 Mac 接上电视，用手机控制 Jellyfin、NAS 文件、IPTV 和支持的网站播放。" data-i18n="meta_description" data-i18n-attr="content">
-  <meta name="theme-color" content="#07110f">
+  <meta name="description" content="TinyPlay：让闲置 Windows PC 或 Mac 接上电视，用手机浏览器控制 Emby、Jellyfin、Plex、NAS 文件、IPTV 与在线视频。另有 Apple TV 与 iOS 原生版。" data-i18n="meta_description" data-i18n-attr="content">
+  <meta name="theme-color" content="#090a0d">
   <link rel="canonical" href="https://yanghanqing.github.io/tinyplay/">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://yanghanqing.github.io/tinyplay/">
   <meta property="og:title" content="TinyPlay — 闲置 PC，接管电视" data-i18n="og_title" data-i18n-attr="content">
-  <meta property="og:description" content="手机遥控，电脑接电视播放。Jellyfin、NAS 文件和 IPTV 都能接进来。" data-i18n="og_description" data-i18n-attr="content">
+  <meta property="og:description" content="手机遥控，电脑接电视播放。支持 Emby、Jellyfin、Plex、NAS 文件与 IPTV，另有 Apple TV / iOS 原生版。" data-i18n="og_description" data-i18n-attr="content">
   <meta property="og:image" content="https://yanghanqing.github.io/tinyplay/assets/hero.jpg">
   <meta name="twitter:card" content="summary_large_image">
   <title data-i18n="page_title">TinyPlay — 闲置 PC，接管电视</title>
-  <link rel="icon" href="assets/favicon.png" type="image/png" sizes="1024x1024">
-  <link rel="apple-touch-icon" href="assets/favicon.png">
-  <link rel="stylesheet" href="assets/site.css?v=mobile-1">
+  <link rel="icon" href="assets/apple-touch-icon.png" type="image/png" sizes="180x180">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  <link rel="stylesheet" href="assets/site.css?v=20261128">
 </head>
 <body>
   <header class="site-header">
-    <a class="brand" href="#top" aria-label="TinyPlay 首页">
-      <img class="brand-mark" src="assets/favicon.png" alt="" aria-hidden="true">
-      <span>TinyPlay</span>
-    </a>
-    <nav aria-label="页面导航">
-      <a href="#why" data-i18n="nav_why">为什么</a>
-      <a href="#features" data-i18n="nav_features">功能</a>
-      <a href="guide/" data-i18n="guide_path" data-i18n-attr="href"><span data-i18n="nav_guide">使用指南</span></a>
-      <button type="button" class="lang-toggle" id="lang-toggle" onclick="toggleSiteLang()" aria-label="切换语言 / Switch language">
-        <span class="lang-opt" data-lang="zh-CN">中文</span><span class="lang-sep">/</span><span class="lang-opt" data-lang="en">EN</span>
-      </button>
-      <a class="nav-atv" href="#" onclick="openAppleTvModal(event)" aria-haspopup="dialog" aria-controls="appletv-modal-backdrop" data-i18n="nav_appletv">Apple TV 版</a>
-      <a class="nav-cta" href="https://github.com/YangHanqing/tinyplay/releases/latest" data-i18n-html="nav_download">下载 <span class="nav-platform">macOS / Windows</span></a>
-    </nav>
+    <div class="header-inner section-shell">
+      <a class="brand" href="#top" aria-label="TinyPlay 首页">
+        <img class="brand-mark" src="assets/apple-touch-icon.png" alt="" width="28" height="28" aria-hidden="true">
+        <span>TinyPlay</span>
+      </a>
+      <nav aria-label="页面导航">
+        <a href="#why" data-i18n="nav_why">为什么</a>
+        <a href="#features" data-i18n="nav_features">功能</a>
+        <a href="#apple-devices" data-i18n="nav_apple">Apple TV / iOS</a>
+        <a href="guide/" data-i18n="guide_path" data-i18n-attr="href"><span data-i18n="nav_guide">使用指南</span></a>
+        <span class="nav-divider" aria-hidden="true"></span>
+        <button type="button" class="lang-toggle" id="lang-toggle" onclick="toggleSiteLang()" aria-label="切换语言 / Switch language">
+          <span class="lang-opt" data-lang="zh-CN">中文</span><span class="lang-sep">/</span><span class="lang-opt" data-lang="en">EN</span>
+        </button>
+        <a class="nav-cta" href="https://github.com/YangHanqing/tinyplay/releases/latest" data-i18n-html="nav_download">下载<span class="nav-platform">桌面版</span></a>
+      </nav>
+    </div>
   </header>
 
   <main id="top">
     <section class="hero section-shell">
       <div class="hero-copy">
-        <p class="eyebrow"><span class="eyebrow-dash"></span> <span class="eyebrow-text" data-i18n="hero_eyebrow">把小主机变成客厅播放器 HTPC</span></p>
-        <h1 data-i18n-html="hero_title">可能比<em>电视盒子</em><br>更好用</h1>
-        <p class="hero-lead" data-i18n="hero_lead">把闲置的 Windows 小主机或 Mac mini 接上电视。手机扫码即可选电影、拖进度、切字幕、调倍速。没有复杂的插件系统和电视端菜单。打开手机，找到想看的，剩下的交给接电视的电脑。</p>
+        <p class="kicker" data-i18n="hero_kicker">Windows &amp; macOS 开源客厅播放器</p>
+        <h1 data-i18n-html="hero_title">让闲置电脑，<br>接管<em>客厅电视</em></h1>
+        <p class="hero-lead" data-i18n="hero_lead">把 Windows 小主机或 Mac mini 接上电视。手机扫码就能选片、拖进度、切字幕、调倍速——不用装手机 App，也不用再摸无线键鼠。</p>
         <div class="hero-actions">
-          <a class="button primary" href="https://github.com/YangHanqing/tinyplay/releases/latest" data-i18n-html="btn_download_app">下载 macOS / Windows <span class="free-badge">免费</span><span>↗</span></a>
-          <a class="button secondary" href="#" onclick="openAppleTvModal(event)" data-i18n="btn_view_appletv">Apple TV 版</a>
+          <a class="button primary" href="https://github.com/YangHanqing/tinyplay/releases/latest" data-i18n-html="btn_download_app">
+            <span>下载 macOS / Windows</span>
+            <span class="btn-meta">免费</span>
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
+          </a>
+          <button type="button" class="button secondary" onclick="openAppleModal(event)" aria-haspopup="dialog" aria-controls="apple-modal-backdrop" data-i18n="btn_view_apple">Apple TV / iOS 版</button>
         </div>
-        <div class="platform-note">
-          <span data-i18n="platform_win">Windows 10+</span><i></i><span data-i18n="platform_mac">macOS 13+</span><i></i><span data-i18n="platform_phone">手机无需安装 App</span>
-        </div>
-        <div class="hero-tags" data-i18n="hero_tags_label" data-i18n-attr="aria-label" aria-label="支持的内容入口">
-          <span data-i18n="hero_tag_media_servers">Jellyfin / Emby / Plex</span>
-          <span data-i18n="hero_tag_local_files">本地文件 / NFS</span>
-          <span data-i18n="hero_tag_network_shares">SMB / WebDAV</span>
-          <span data-i18n="hero_tag_iptv">IPTV</span>
-          <span data-i18n="hero_tag_dlna">DLNA</span>
-          <span data-i18n="hero_tag_online_video">B站 / 爱 / 优 / 腾</span>
+        <div class="hero-specs">
+          <div class="spec-row">
+            <span class="spec-label" data-i18n="spec_platforms_label">运行环境</span>
+            <span class="spec-value" data-i18n="spec_platforms_value">Windows 10+ · macOS 13+ · 手机浏览器即开即用</span>
+          </div>
+          <div class="spec-row">
+            <span class="spec-label" data-i18n="spec_sources_label">支持内容</span>
+            <span class="spec-value" data-i18n="spec_sources_value">Emby / Jellyfin / Plex · 本地 / SMB / WebDAV / NFS · IPTV · DLNA · B站 / 爱 / 优 / 腾</span>
+          </div>
         </div>
       </div>
-      <div class="hero-visual">
-        <div class="visual-glow"></div>
-        <div class="hero-shot">
+
+      <figure class="hero-visual">
+        <div class="hero-frame">
           <img src="assets/hero.jpg" alt="手机控制连接电视的电脑播放内容" data-i18n="hero_image_alt" data-i18n-attr="alt" loading="eager">
         </div>
-        <div class="signal-card">
-          <span class="signal-dot"></span>
-          <div><small data-i18n="signal_lan">局域网已连接</small><strong data-i18n="signal_room">客厅播放器</strong></div>
-          <span class="signal-bars">▂▄▆</span>
-        </div>
-      </div>
+        <figcaption data-i18n="hero_caption">电脑经 HDMI 输出至电视，同一局域网内手机扫码即控</figcaption>
+      </figure>
     </section>
 
-    <section class="ticker" aria-label="主要特性">
-      <div><span>PHONE REMOTE</span><b>◆</b><span>JELLYFIN / EMBY / PLEX</span><b>◆</b><span>NAS FOLDERS</span><b>◆</b><span>IPTV LIVE TV</span><b>◆</b><span>DLNA RECEIVER</span><b>◆</b><span>NO PHONE APP</span></div>
-    </section>
-
-    <section class="story section-shell" id="why">
-      <div class="section-heading sticky-heading">
-        <p class="eyebrow"><span class="eyebrow-dash"></span> WHY TINYPLAY</p>
-        <h2 data-i18n-html="why_title">客厅不该在自由和好用之间<br>二选一。</h2>
+    <section class="why section-shell" id="why">
+      <div class="section-head">
+        <h2 data-i18n="why_title">客厅不该在自由和顺手之间二选一</h2>
+        <p data-i18n="why_lead">用电脑接电视的短板从来不是性能或格式，而是沙发上的交互。</p>
       </div>
-      <div class="story-content">
-        <article class="story-card featured">
-          <span class="step">01</span>
-          <h3 data-i18n="why1_title">电视盒子很省心，但不一定够自由</h3>
-          <p data-i18n="why1_body">想用电脑端软件、NAS、媒体服务器或自己的直播源时，电视盒子往往又多了一层限制。</p>
+      <div class="why-grid">
+        <article class="why-item">
+          <h3 data-i18n="why1_title">电视盒子省心，但边界很死</h3>
+          <p data-i18n="why1_body">想接 NAS、自建媒体库、自定义直播源或电脑端软件时，封闭系统往往会多出一层又一层限制。</p>
         </article>
-        <article class="story-card">
-          <span class="step">02</span>
-          <h3 data-i18n="why2_title">小主机很自由，但不该靠键盘鼠标</h3>
-          <p data-i18n="why2_body">电脑接电视能做很多事，问题是它原本不是为沙发上的选片、搜索和拖进度设计的。</p>
+        <article class="why-item">
+          <h3 data-i18n="why2_title">小主机自由，但不适合键鼠操作</h3>
+          <p data-i18n="why2_body">电脑接电视几乎什么都能放，只是桌面系统原本就不是为躺在沙发上找片、搜索和拖进度设计的。</p>
         </article>
-        <article class="story-card">
-          <span class="step">03</span>
+        <article class="why-item why-item--highlight">
           <h3 data-i18n="why3_title">TinyPlay 补上中间这一环</h3>
-          <p data-i18n="why3_body">手机给你现代、顺手的控制界面；小主机继续负责内容、播放和格式兼容。</p>
+          <p data-i18n="why3_body">小主机继续负责内容、解码与格式兼容；手机浏览器直接提供现代、顺手的选片与遥控界面。</p>
         </article>
       </div>
     </section>
 
-    <section class="feature-section feature-section--content section-shell" id="features">
-      <div class="feature-inner">
+    <section class="feature feature--screens section-shell" id="features">
+      <div class="feature-split">
         <div class="feature-copy">
-          <p class="eyebrow"><span class="eyebrow-dash"></span> <span data-i18n="feature_content_eyebrow">内容入口，都在手机里</span></p>
-          <h2 data-i18n="feature_content_title">媒体库 &amp; IPTV</h2>
-          <p data-i18n="feature_content_desc">从 Emby、Jellyfin、Plex 和文件夹中找片，或导入 M3U/M3U8 直播频道。选好以后，手机接着就是遥控器。</p>
-          <div class="content-screen-tabs" role="group" aria-label="选择界面预览" data-i18n="content_tabs_label" data-i18n-attr="aria-label">
-            <button type="button" data-content-screen="library" aria-pressed="true"><span>01</span><b data-i18n="content_tab_library">媒体库</b></button>
-            <button type="button" data-content-screen="iptv" aria-pressed="false"><span>02</span><b data-i18n="content_tab_iptv">IPTV</b></button>
-            <button type="button" data-content-screen="remote" aria-pressed="false"><span>03</span><b data-i18n="content_tab_remote">遥控器</b></button>
+          <p class="section-kicker" data-i18n="feature_content_kicker">手机浏览器界面</p>
+          <h2 data-i18n="feature_content_title">选片、直播与遥控，都在同一个页面</h2>
+          <p class="feature-lead" data-i18n="feature_content_desc">接入 Emby、Jellyfin、Plex、NAS 文件夹或 M3U 直播源。选中想看的片子，手机直接切到遥控器。</p>
+
+          <div class="screen-tabs" role="tablist" aria-label="选择界面预览" data-i18n="content_tabs_label" data-i18n-attr="aria-label">
+            <button type="button" role="tab" data-content-screen="library" aria-selected="true">
+              <span class="tab-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect width="7" height="7" x="3" y="3" rx="1"/><rect width="7" height="7" x="14" y="3" rx="1"/><rect width="7" height="7" x="14" y="14" rx="1"/><rect width="7" height="7" x="3" y="14" rx="1"/></svg>
+              </span>
+              <span class="tab-text">
+                <strong data-i18n="content_tab_library">媒体库</strong>
+                <small data-i18n="content_tab_library_desc">海报墙、继续观看、全局搜索与剧集选集</small>
+              </span>
+            </button>
+            <button type="button" role="tab" data-content-screen="iptv" aria-selected="false">
+              <span class="tab-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="15" x="2" y="7" rx="2" ry="2"/><polyline points="17 2 12 7 7 2"/></svg>
+              </span>
+              <span class="tab-text">
+                <strong data-i18n="content_tab_iptv">IPTV 直播</strong>
+                <small data-i18n="content_tab_iptv_desc">导入 M3U / M3U8 频道列表与 EPG 节目单</small>
+              </span>
+            </button>
+            <button type="button" role="tab" data-content-screen="remote" aria-selected="false">
+              <span class="tab-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polygon points="10 8 16 12 10 16 10 8"/></svg>
+              </span>
+              <span class="tab-text">
+                <strong data-i18n="content_tab_remote">遥控器</strong>
+                <small data-i18n="content_tab_remote_desc">拖拽进度、切音轨与字幕、调倍速与画面比例</small>
+              </span>
+            </button>
           </div>
         </div>
-        <div class="feature-visual">
-          <div class="content-showcase" data-active-screen="library" aria-label="TinyPlay 手机界面预览" data-i18n="content_showcase_label" data-i18n-attr="aria-label">
-            <div class="content-phone-fan">
-              <div class="phone-mock content-phone content-phone--library" data-content-screen-card="library">
+
+        <div class="feature-stage">
+          <div class="screen-deck" data-active-screen="library" aria-label="TinyPlay 手机界面预览" data-i18n="content_showcase_label" data-i18n-attr="aria-label">
+            <button type="button" class="phone-card phone-card--library" data-screen-card="library" aria-label="查看媒体库界面">
+              <span class="phone-screen">
                 <img src="assets/screenshot-library.png" alt="TinyPlay 手机媒体库界面" data-i18n="library_image_alt" data-i18n-attr="alt" loading="lazy">
-              </div>
-              <div class="phone-mock content-phone content-phone--iptv" data-content-screen-card="iptv">
+              </span>
+            </button>
+            <button type="button" class="phone-card phone-card--iptv" data-screen-card="iptv" aria-label="查看 IPTV 界面">
+              <span class="phone-screen">
                 <img src="assets/screenshot-iptv.png" alt="TinyPlay 手机上的 IPTV 频道界面" data-i18n="iptv_image_alt" data-i18n-attr="alt" loading="lazy">
-              </div>
-              <div class="phone-mock content-phone content-phone--remote" data-content-screen-card="remote">
+              </span>
+            </button>
+            <button type="button" class="phone-card phone-card--remote" data-screen-card="remote" aria-label="查看遥控器界面">
+              <span class="phone-screen">
                 <img src="assets/screenshot-remote.png" alt="TinyPlay 手机遥控器界面" data-i18n="remote_image_alt" data-i18n-attr="alt" loading="lazy">
-              </div>
-            </div>
+              </span>
+            </button>
           </div>
         </div>
       </div>
     </section>
 
-    <section class="feature-section feature-section--landscape section-shell">
-      <div class="feature-inner">
-        <div class="feature-copy">
-          <p class="eyebrow"><span class="eyebrow-dash"></span> <span data-i18n="feature_dlna_eyebrow">接收局域网投屏</span></p>
-          <h2 data-i18n="feature_dlna_title">DLNA 接收器</h2>
-          <p data-i18n="feature_dlna_desc">让这台接电视的电脑，出现在局域网应用的投屏设备列表里。</p>
+    <section class="feature feature--wide section-shell">
+      <div class="feature-wide-head">
+        <div>
+          <p class="section-kicker" data-i18n="feature_web_kicker">桌面端专属能力</p>
+          <h2 data-i18n="feature_web_title">手机控制电脑上的在线视频</h2>
         </div>
-        <div class="feature-visual">
-          <div class="feature-demo-shot">
-            <img src="assets/screenshot-dlna.png" alt="手机选择 TinyPlay 作为 DLNA 接收器" data-i18n="dlna_image_alt" data-i18n-attr="alt" loading="lazy">
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="feature-section feature-section--landscape section-shell">
-      <div class="feature-inner">
-        <div class="feature-copy">
-          <p class="eyebrow"><span class="eyebrow-dash"></span> <span data-i18n="feature_web_eyebrow">手机控制在线视频</span></p>
-          <h2 data-i18n="feature_web_title">在线视频</h2>
-          <p data-i18n="feature_web_desc">用手机控制电脑上的在线视频：选片、播放、调倍速，沙发上不用摸鼠标。</p>
+        <div class="feature-wide-desc">
+          <p data-i18n="feature_web_desc">用手机遥控电脑浏览器里的视频网站：编号选片、全屏、播放暂停、调音量和倍速，沙发上不用再起身摸鼠标。</p>
           <p class="feature-note" data-i18n="feature_web_note">* 仍需在电脑端登录账号；能看什么、能不能跳广告，取决于平台和你的会员。</p>
         </div>
-        <div class="feature-visual">
-          <div class="feature-demo-shot">
-            <img src="assets/screenshot-online-video.png?v=20260727" alt="手机控制电脑端在线视频播放" data-i18n="online_video_image_alt" data-i18n-attr="alt" loading="lazy">
-          </div>
+      </div>
+      <div class="media-frame media-frame--wide">
+        <img src="assets/screenshot-online-video.png?v=20260727" alt="手机控制电脑端在线视频播放" data-i18n="online_video_image_alt" data-i18n-attr="alt" loading="lazy">
+      </div>
+    </section>
+
+    <section class="feature feature--dlna section-shell">
+      <div class="dlna-split">
+        <div class="feature-copy">
+          <p class="section-kicker" data-i18n="feature_dlna_kicker">局域网投屏</p>
+          <h2 data-i18n="feature_dlna_title">内置 DLNA 接收器</h2>
+          <p class="feature-lead" data-i18n="feature_dlna_desc">让接在电视上的电脑直接出现在手机视频 App 的投屏设备列表里。习惯用原 App 找片？直接投过来，照样由 mpv 接管播放。</p>
+        </div>
+        <div class="media-frame media-frame--dlna">
+          <img src="assets/screenshot-dlna.png" alt="手机选择 TinyPlay 作为 DLNA 接收器" data-i18n="dlna_image_alt" data-i18n-attr="alt" loading="lazy">
         </div>
       </div>
     </section>
 
-    <section class="flow section-shell" aria-labelledby="flow-title">
-      <p class="eyebrow"><span class="eyebrow-dash"></span> HOW IT WORKS</p>
-      <h2 id="flow-title" data-i18n="flow_title">三步，把 HDMI 用起来。</h2>
-      <div class="flow-grid">
-        <article><b>1</b><h3 data-i18n="flow1_title">安装</h3><p data-i18n="flow1_body">在 Windows 小主机或 Mac 上运行 TinyPlay。</p></article>
-        <div class="flow-arrow">→</div>
-        <article><b>2</b><h3 data-i18n="flow2_title">连接</h3><p data-i18n="flow2_body">添加媒体服务器或网络共享，让电脑通过 HDMI 连接电视。</p></article>
-        <div class="flow-arrow">→</div>
-        <article><b>3</b><h3 data-i18n="flow3_title">开播</h3><p data-i18n="flow3_body">手机扫描二维码，选片、播放，坐回沙发。</p></article>
+    <section class="steps section-shell" aria-labelledby="flow-title">
+      <div class="section-head">
+        <h2 id="flow-title" data-i18n="flow_title">三步，把 HDMI 用起来</h2>
+      </div>
+      <ol class="steps-grid">
+        <li>
+          <span class="step-index">01</span>
+          <h3 data-i18n="flow1_title">安装并运行</h3>
+          <p data-i18n="flow1_body">在接电视的 Windows 小主机或 Mac 上启动 TinyPlay，内置 mpv 开箱即用。</p>
+        </li>
+        <li>
+          <span class="step-index">02</span>
+          <h3 data-i18n="flow2_title">接入内容源</h3>
+          <p data-i18n="flow2_body">添加 Emby / Jellyfin / Plex，或直接通过目录选择器浏览本地与 NAS 共享文件夹。</p>
+        </li>
+        <li>
+          <span class="step-index">03</span>
+          <h3 data-i18n="flow3_title">扫码开播</h3>
+          <p data-i18n="flow3_body">手机扫描桌面二维码即可配对，选片、播放、切字幕，安心坐回沙发。</p>
+        </li>
+      </ol>
+    </section>
+
+    <section class="apple-band section-shell" id="apple-devices" aria-labelledby="apple-title">
+      <div class="apple-card">
+        <div class="apple-card-head">
+          <div class="apple-title-group">
+            <img class="apple-app-icon" src="assets/apple-touch-icon.png" alt="" width="48" height="48" aria-hidden="true">
+            <div>
+              <p class="section-kicker" data-i18n="apple_kicker">Apple 生态原生版</p>
+              <h2 id="apple-title" data-i18n="apple_title">也在 Apple TV、iPhone 与 iPad 上</h2>
+            </div>
+          </div>
+          <button type="button" class="button primary apple-cta" onclick="openAppleModal(event)" aria-haspopup="dialog" aria-controls="apple-modal-backdrop" data-i18n-html="apple_cta_btn">
+            <span>获取 Apple TV / iOS 版</span>
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
+          </button>
+        </div>
+
+        <div class="apple-platforms">
+          <article class="apple-platform">
+            <div class="apple-platform-head">
+              <span class="apple-platform-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="15" x="2" y="3" rx="2"/><path d="M8 21h8"/><path d="M12 18v3"/></svg>
+              </span>
+              <div>
+                <h3 data-i18n="apple_tv_title">Apple TV</h3>
+                <span class="platform-ver">tvOS 18+</span>
+              </div>
+            </div>
+            <p data-i18n="apple_tv_body">独立原生客厅播放器。兼容片源优先走 Apple 系统原生播放路径，照顾杜比视界等显示能力，同样支持手机扫码遥控。核心播放与遥控免费，仅非 1× 倍速为一次性买断，无订阅。</p>
+          </article>
+
+          <article class="apple-platform">
+            <div class="apple-platform-head">
+              <span class="apple-platform-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect width="14" height="20" x="5" y="2" rx="2" ry="2"/><path d="M12 18h.01"/></svg>
+              </span>
+              <div>
+                <h3 data-i18n="apple_ios_title">iPhone &amp; iPad</h3>
+                <span class="platform-ver" data-i18n="apple_ios_tag">已上线 App Store</span>
+              </div>
+            </div>
+            <p data-i18n="apple_ios_body">既是随身原生播放器——直连 Emby、Jellyfin、Plex、SMB / WebDAV 与系统「文件」，支持画中画；也能作为电脑版与 Apple TV 版的原生遥控器，支持锁屏与灵动岛实时活动。</p>
+          </article>
+        </div>
+
+        <p class="apple-footnote" data-i18n="apple_footnote">同一 App Store 应用（TinyPlay - 视频播放器），一次获取即可在 Apple TV、iPhone 与 iPad 上使用。</p>
       </div>
     </section>
 
     <section class="download section-shell" id="download">
-      <div>
-        <p class="eyebrow light"><span class="eyebrow-dash"></span> READY WHEN YOU ARE</p>
-        <h2 data-i18n-html="download_title">让那台小主机，<br>今晚就接管电视。</h2>
-      </div>
-      <div class="download-actions">
-        <div class="download-buttons">
-          <a class="button light-button" href="https://github.com/YangHanqing/tinyplay/releases/latest" data-i18n-html="btn_download_app">下载 macOS / Windows <span class="free-badge">免费</span><span>↗</span></a>
-          <div class="download-secondary-actions">
-            <a class="button guide-button" href="guide/" data-i18n="guide_path" data-i18n-attr="href"><span data-i18n="btn_read_guide">使用指南</span></a>
-            <button type="button" class="button atv-button" onclick="openAppleTvModal(event)" aria-haspopup="dialog" aria-controls="appletv-modal-backdrop" data-i18n="download_atv_title">Apple TV 版</button>
+      <div class="download-panel">
+        <div class="download-copy">
+          <h2 data-i18n-html="download_title">让那台小主机，<br>今晚就接管电视。</h2>
+          <p data-i18n="download_sub">免费开源 · Windows 10+ / macOS 13+ · 手机无需安装 App</p>
+        </div>
+        <div class="download-actions">
+          <a class="button primary" href="https://github.com/YangHanqing/tinyplay/releases/latest" data-i18n-html="btn_download_app">
+            <span>下载 macOS / Windows</span>
+            <span class="btn-meta">免费</span>
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
+          </a>
+          <div class="download-secondary">
+            <a class="button secondary" href="guide/" data-i18n="guide_path" data-i18n-attr="href"><span data-i18n="btn_read_guide">使用指南</span></a>
+            <button type="button" class="button secondary" onclick="openAppleModal(event)" aria-haspopup="dialog" aria-controls="apple-modal-backdrop" data-i18n="btn_view_apple">Apple TV / iOS 版</button>
           </div>
         </div>
-        <p data-i18n="download_platforms">Windows 10+ / macOS 13+ / tvOS 18+</p>
       </div>
     </section>
   </main>
 
-  <footer>
-    <a class="brand" href="#top"><img class="brand-mark" src="assets/favicon.png" alt=""><span>TinyPlay</span></a>
-    <p data-i18n="footer_tagline">Turn the little box into the big screen.</p>
-    <div><a href="https://github.com/YangHanqing/tinyplay">GitHub</a><a href="https://github.com/YangHanqing/tinyplay/releases/latest">Releases</a><a href="https://github.com/YangHanqing/tinyplay/blob/main/LICENSE" data-i18n="footer_license">GPL-3.0 License</a></div>
+  <footer class="site-footer section-shell">
+    <a class="brand" href="#top">
+      <img class="brand-mark" src="assets/apple-touch-icon.png" alt="" width="24" height="24" aria-hidden="true">
+      <span>TinyPlay</span>
+    </a>
+    <p data-i18n="footer_tagline">把闲置小主机变成客厅播放器</p>
+    <div class="footer-links">
+      <a href="https://github.com/YangHanqing/tinyplay">GitHub</a>
+      <a href="https://github.com/YangHanqing/tinyplay/releases/latest">Releases</a>
+      <a href="guide/" data-i18n="guide_path" data-i18n-attr="href"><span data-i18n="nav_guide">使用指南</span></a>
+      <a href="https://github.com/YangHanqing/tinyplay/blob/main/LICENSE" data-i18n="footer_license">GPL-3.0</a>
+    </div>
   </footer>
 
-  <!-- Apple TV: App Store install guide -->
-  <div class="modal-backdrop hidden" id="appletv-modal-backdrop" onclick="onAppleTvBackdropClick(event)">
-    <div class="modal-card atv-modal" role="dialog" aria-modal="true" aria-labelledby="appletv-modal-title" aria-describedby="appletv-modal-desc" tabindex="-1">
-      <button type="button" class="modal-x" id="appletv-modal-x" onclick="closeAppleTvModal()" aria-label="关闭" data-i18n="appletv_modal_close_aria" data-i18n-attr="aria-label"></button>
+  <!-- Apple TV & iOS: App Store modal -->
+  <div class="modal-backdrop hidden" id="apple-modal-backdrop" onclick="onAppleBackdropClick(event)">
+    <div class="modal-card apple-modal" role="dialog" aria-modal="true" aria-labelledby="apple-modal-title" aria-describedby="apple-modal-desc" tabindex="-1">
+      <button type="button" class="modal-x" id="apple-modal-x" onclick="closeAppleModal()" aria-label="关闭" data-i18n="apple_modal_close_aria" data-i18n-attr="aria-label">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+      </button>
 
-      <div class="atv-modal-hero">
-        <img class="atv-modal-icon" src="assets/favicon.png" alt="" width="64" height="64" aria-hidden="true">
-        <div class="atv-modal-heading">
-          <h3 id="appletv-modal-title" data-i18n="appletv_modal_title">TinyPlay - Video Remote</h3>
-          <p class="atv-modal-subtitle" data-i18n="appletv_modal_subtitle">for Apple TV</p>
+      <div class="apple-modal-hero">
+        <img class="apple-modal-icon" src="assets/apple-touch-icon.png" alt="" width="56" height="56" aria-hidden="true">
+        <div class="apple-modal-heading">
+          <h3 id="apple-modal-title" data-i18n="apple_modal_title">TinyPlay - 视频播放器</h3>
+          <p class="apple-modal-subtitle" data-i18n="apple_modal_subtitle">Apple TV · iPhone · iPad</p>
         </div>
       </div>
 
-      <p id="appletv-modal-desc" class="atv-modal-lead" data-i18n="appletv_modal_body">支持多种视频格式与杜比视界，手机即可遥控。</p>
+      <p id="apple-modal-desc" class="apple-modal-lead" data-i18n="apple_modal_body">同一个 App Store 应用，同时支持 Apple TV 客厅播放，以及 iPhone / iPad 本机播放与原生遥控（支持锁屏与灵动岛实时活动）。</p>
 
-      <div class="atv-modal-steps" aria-label="Install steps">
-        <p class="atv-modal-steps-title" data-i18n="appletv_modal_steps_title">如何安装</p>
-        <ol class="atv-step-list">
+      <div class="apple-modal-steps" aria-label="安装步骤">
+        <p class="apple-modal-steps-title" data-i18n="apple_modal_steps_title">如何获取</p>
+        <ol class="apple-step-list">
           <li>
-            <span class="atv-step-num" aria-hidden="true">1</span>
-            <span data-i18n="appletv_modal_step1">在 Apple TV 上打开 App Store</span>
+            <span class="apple-step-num" aria-hidden="true">1</span>
+            <span data-i18n="apple_modal_step1">在 iPhone、iPad 或 Apple TV 上打开 App Store</span>
           </li>
           <li>
-            <span class="atv-step-num" aria-hidden="true">2</span>
-            <span data-i18n-html="appletv_modal_step2">搜索 <kbd>TinyPlay - Video Remote</kbd></span>
+            <span class="apple-step-num" aria-hidden="true">2</span>
+            <span data-i18n-html="apple_modal_step2">搜索 <kbd>TinyPlay - 视频播放器</kbd>（或英文名 <kbd>TinyPlay - Video Player</kbd>）</span>
           </li>
           <li>
-            <span class="atv-step-num" aria-hidden="true">3</span>
-            <span data-i18n="appletv_modal_step3">下载安装</span>
+            <span class="apple-step-num" aria-hidden="true">3</span>
+            <span data-i18n="apple_modal_step3">免费下载核心功能，按需在应用内一次性解锁非 1× 倍速</span>
           </li>
         </ol>
       </div>
 
-      <div class="atv-modal-callout" data-lang-only="zh-CN">
-        <span class="atv-callout-icon" aria-hidden="true">!</span>
-        <p data-i18n="appletv_modal_region_body">暂未在中国大陆区域上架，可切换至其他区 Apple ID 后搜索安装。</p>
+      <div class="apple-modal-callout" data-lang-only="zh-CN">
+        <svg class="apple-callout-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" x2="12" y1="8" y2="12"/><line x1="12" x2="12.01" y1="16" y2="16"/></svg>
+        <p data-i18n="apple_modal_region_body">暂未在中国大陆区 App Store 上架，可切换至其他区 Apple ID 后搜索安装。</p>
       </div>
 
-      <div class="atv-modal-actions">
-        <a class="button primary" id="appletv-modal-store" href="https://apps.apple.com/app/tinyplay-video-remote/id6788041703" target="_blank" rel="noopener noreferrer" data-i18n="appletv_modal_open_store">打开 App Store</a>
-        <button type="button" class="button secondary" id="appletv-modal-close" onclick="closeAppleTvModal()" data-i18n="appletv_modal_close">知道了</button>
+      <div class="apple-modal-actions">
+        <a class="button primary" id="apple-modal-store" href="https://apps.apple.com/app/id6788041703" target="_blank" rel="noopener noreferrer" data-i18n-html="apple_modal_open_store">
+          <span>打开 App Store</span>
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
+        </a>
+        <button type="button" class="button secondary" id="apple-modal-close" onclick="closeAppleModal()" data-i18n="apple_modal_close">知道了</button>
       </div>
     </div>
   </div>
 
-  <script src="assets/site.js?v=mobile-1"></script>
+  <script src="assets/site.js?v=20261128"></script>
 </body>
 </html>
