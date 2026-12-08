@@ -3,6 +3,7 @@ package player
 import (
 	"fmt"
 	"net/url"
+	"slices"
 	"time"
 )
 
@@ -21,6 +22,9 @@ type playbackAttempt struct {
 	MPVEndError       string
 	ProcessExit       string
 	Events            []map[string]any
+	RequestedHWDec    string
+	DecoderOpened     bool
+	DecoderStartup    []string
 }
 
 const diagnosticEventLimit = 100
@@ -192,7 +196,7 @@ func (p *Player) diagnosticMapLocked(attempt *playbackAttempt, props map[string]
 	if !attempt.CapturedAt.IsZero() {
 		capturedAt = attempt.CapturedAt.Format(time.RFC3339Nano)
 	}
-	return map[string]any{
+	report := map[string]any{
 		"report_scope": scope,
 		"playback_attempt": map[string]any{
 			"id":                 attempt.ID,
@@ -213,6 +217,16 @@ func (p *Player) diagnosticMapLocked(attempt *playbackAttempt, props map[string]
 		"engine_events": events,
 		"playback":      cloneDiagnosticMap(props),
 	}
+	if attempt.RequestedHWDec != "" {
+		report["decoder_startup"] = map[string]any{
+			"requested_hwdec":        attempt.RequestedHWDec,
+			"mpv_build":              p.mpvRuntime.Build,
+			"last_gpu_context_tried": p.mpvRuntime.Context,
+			"render_adapter":         p.mpvRuntime.Adapter,
+			"messages":               slices.Clone(attempt.DecoderStartup),
+		}
+	}
+	return report
 }
 
 func cloneDiagnosticMap(in map[string]any) map[string]any {

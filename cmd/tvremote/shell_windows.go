@@ -81,6 +81,29 @@ func runShell(localURL string, httpSrv *http.Server) {
 		mMPV := mAdvanced.AddSubMenuItem(i18n.System("mpv_menu"), i18n.System("mpv_menu_tip"))
 		mMPVCustom := mMPV.AddSubMenuItem(i18n.System("mpv_custom_path_menu"), i18n.System("mpv_custom_path_menu_tip"))
 		mMPVRestore := mMPV.AddSubMenuItem(i18n.System("mpv_use_bundled_menu"), i18n.System("mpv_use_bundled_menu_tip"))
+		mDecode := mAdvanced.AddSubMenuItem(i18n.System("mpv_decode_menu"), i18n.System("mpv_decode_next_play"))
+		decodeMode := config.Load().MPVHardwareDecoding
+		mDecodeAuto := mDecode.AddSubMenuItemCheckbox(i18n.System("mpv_decode_auto"), "", decodeMode == config.MPVDecodeAuto)
+		mDecodeD3D11 := mDecode.AddSubMenuItemCheckbox(i18n.System("mpv_decode_copy", "D3D11VA"), "", decodeMode == config.MPVDecodeD3D11Copy)
+		mDecodeDXVA2 := mDecode.AddSubMenuItemCheckbox(i18n.System("mpv_decode_copy", "DXVA2"), "", decodeMode == config.MPVDecodeDXVA2Copy)
+		mDecodeSoftware := mDecode.AddSubMenuItemCheckbox(i18n.System("mpv_decode_software"), "", decodeMode == config.MPVDecodeSoftware)
+		decodeItems := map[string]*systray.MenuItem{
+			config.MPVDecodeAuto:      mDecodeAuto,
+			config.MPVDecodeD3D11Copy: mDecodeD3D11,
+			config.MPVDecodeDXVA2Copy: mDecodeDXVA2,
+			config.MPVDecodeSoftware:  mDecodeSoftware,
+		}
+		setDecodeMode := func(mode string) {
+			config.SetMPVHardwareDecoding(mode)
+			active := config.Load().MPVHardwareDecoding
+			for value, item := range decodeItems {
+				if value == active {
+					item.Check()
+				} else {
+					item.Uncheck()
+				}
+			}
+		}
 		mAutostartMenu := mAdvanced.AddSubMenuItem(i18n.System("autostart_menu"), i18n.System("autostart_menu_tip"))
 		autostartOn := readAutostart()
 		mAutostartOn := mAutostartMenu.AddSubMenuItemCheckbox(i18n.System("autostart_on_menu"), "", autostartOn)
@@ -166,6 +189,12 @@ func runShell(localURL string, httpSrv *http.Server) {
 			mMPVCustom.SetTooltip(i18n.System("mpv_custom_path_menu_tip"))
 			mMPVRestore.SetTitle(i18n.System("mpv_use_bundled_menu"))
 			mMPVRestore.SetTooltip(i18n.System("mpv_use_bundled_menu_tip"))
+			mDecode.SetTitle(i18n.System("mpv_decode_menu"))
+			mDecode.SetTooltip(i18n.System("mpv_decode_next_play"))
+			mDecodeAuto.SetTitle(i18n.System("mpv_decode_auto"))
+			mDecodeD3D11.SetTitle(i18n.System("mpv_decode_copy", "D3D11VA"))
+			mDecodeDXVA2.SetTitle(i18n.System("mpv_decode_copy", "DXVA2"))
+			mDecodeSoftware.SetTitle(i18n.System("mpv_decode_software"))
 			mAutostartMenu.SetTitle(i18n.System("autostart_menu"))
 			mAutostartMenu.SetTooltip(i18n.System("autostart_menu_tip"))
 			mAutostartOn.SetTitle(i18n.System("autostart_on_menu"))
@@ -238,6 +267,14 @@ func runShell(localURL string, httpSrv *http.Server) {
 					}()
 				case <-mMPVRestore.ClickedCh:
 					go runRestoreDefaultMPV(coreURL, func(mpvStatusResponse) { refreshMPVTooltip() })
+				case <-mDecodeAuto.ClickedCh:
+					setDecodeMode(config.MPVDecodeAuto)
+				case <-mDecodeD3D11.ClickedCh:
+					setDecodeMode(config.MPVDecodeD3D11Copy)
+				case <-mDecodeDXVA2.ClickedCh:
+					setDecodeMode(config.MPVDecodeDXVA2Copy)
+				case <-mDecodeSoftware.ClickedCh:
+					setDecodeMode(config.MPVDecodeSoftware)
 				case <-mAutostartOn.ClickedCh:
 					// Registry write plus a MessageBox on failure: off the
 					// menu-event loop, like the mpv items above.

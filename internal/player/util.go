@@ -1,6 +1,7 @@
 package player
 
 import (
+	"bytes"
 	"crypto/rand"
 	"encoding/hex"
 	"os"
@@ -12,14 +13,20 @@ import (
 )
 
 type boundedLogFile struct {
-	mu       sync.Mutex
-	file     *os.File
-	maxBytes int64
+	mu                sync.Mutex
+	file              *os.File
+	maxBytes          int64
+	windowsDiagnostic func(string)
+	line              []byte
+	discardLine       bool
 }
 
 func (b *boundedLogFile) Write(p []byte) (int, error) {
 	b.mu.Lock()
 	defer b.mu.Unlock()
+	if b.windowsDiagnostic != nil {
+		b.reportLines(p)
+	}
 	offset, err := b.file.Seek(0, 2)
 	if err != nil {
 		return 0, err
@@ -33,6 +40,28 @@ func (b *boundedLogFile) Write(p []byte) (int, error) {
 		}
 	}
 	return b.file.Write(p)
+}
+
+// reportLines handles arbitrary pipe write boundaries. Oversized lines are
+// skipped in the diagnostic reader and still written to the original log.
+func (b *boundedLogFile) reportLines(data []byte) {
+	const maxDiagnosticLine = 4096
+	for len(data) > 0 {
+		part, rest, complete := bytes.Cut(data, []byte{'\n'})
+		if !b.discardLine && len(b.line)+len(part) <= maxDiagnosticLine {
+			b.line = append(b.line, part...)
+		} else {
+			b.discardLine = true
+		}
+		if complete {
+			if !b.discardLine {
+				b.windowsDiagnostic(string(b.line))
+			}
+			b.line = b.line[:0]
+			b.discardLine = false
+		}
+		data = rest
+	}
 }
 func (b *boundedLogFile) Close() error { b.mu.Lock(); defer b.mu.Unlock(); return b.file.Close() }
 

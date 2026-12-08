@@ -37,6 +37,7 @@ var observeProps = []string{
 	"dwidth", "dheight",
 	"audio-codec", "audio-samplerate", "audio-channels",
 	"hwdec", "hwdec-current", "file-format",
+	"current-vo", "mpv-version",
 	"video-format", "video-params", "video-target-params",
 	"video-bitrate", "audio-bitrate", "demuxer-cache-state", "cache-speed",
 	"frame-drop-count", "vo-drop-frame-count",
@@ -212,6 +213,7 @@ type Player struct {
 	liveRecoveryNotified bool
 
 	diagMu            sync.Mutex
+	mpvRuntime        mpvRuntimeDiagnostic
 	currentDiagnostic *playbackAttempt
 	lastDiagnostic    map[string]any
 
@@ -1349,7 +1351,7 @@ func (p *Player) resolveMonitorHint() (arg string, ok bool) {
 	return p.monitorHintArg, p.monitorHintOK
 }
 
-func initialMPVArgs(url, socket string) []string {
+func initialMPVArgs(url, socket, hwdec string) []string {
 	return []string{
 		url,
 		"--input-ipc-server=" + socket,
@@ -1360,7 +1362,7 @@ func initialMPVArgs(url, socket string) []string {
 		"--no-osc",
 		// Size fullscreen against the display mpv is actually opened on.
 		"--fs-screen=current",
-		"--hwdec=auto-safe",
+		"--hwdec=" + hwdec,
 		// The phone slider drives OS volume, so mpv stays at unity gain.
 		"--volume=100",
 		// Override keep-open=yes from a user's mpv.conf: the file must actually
@@ -1445,7 +1447,7 @@ func (p *Player) awaitProcessExit(timeout time.Duration) bool {
 // loadInReusedProcess hands a new item to an mpv that is already up. It
 // returns the loadfile result; every other command here is fire-and-forget
 // because none of them decides whether playback started.
-func (p *Player) loadInReusedProcess(url string, opt PlayOptions, startValue string, speed float64, subDelay, audioDelay *float64) map[string]any {
+func (p *Player) loadInReusedProcess(url string, opt PlayOptions, startValue, hwdec string, speed float64, subDelay, audioDelay *float64) map[string]any {
 	switch playbackCacheModeFor(opt.SourceType) {
 	case cacheOnDemand:
 		p.applyCacheOptions()
@@ -1471,6 +1473,9 @@ func (p *Player) loadInReusedProcess(url string, opt PlayOptions, startValue str
 	// Same timing and same "always set, also to empty" rule as cover art.
 	p.applySubtitleFiles(opt.SubtitleURLs)
 	p.send([]any{"set_property", "image-display-duration", "inf"})
+	// Set the mode before loadfile so decoder selection for the next title
+	// starts with the tray preference, including when autoplay reuses mpv.
+	p.send([]any{"set_property", "hwdec", hwdec})
 	result := p.send([]any{"loadfile", url, "replace"})
 	if !mpvCommandOK(result) {
 		// Nothing was loaded, so the settings below would only decorate the
@@ -1492,7 +1497,6 @@ func (p *Player) loadInReusedProcess(url string, opt PlayOptions, startValue str
 		// manually resized/moved is left alone across title changes instead.
 		p.send([]any{"set_property", "fullscreen", true})
 	}
-	p.send([]any{"set_property", "hwdec", "auto-safe"})
 	// The remote's volume slider controls the OS output level (see
 	// internal/sysvolume), so mpv itself is pinned at unity gain —
 	// otherwise the two controls would stack and fight each other.
@@ -1511,7 +1515,6 @@ func (p *Player) Play(url string, opt PlayOptions) map[string]any {
 		p.BeforePlay()
 	}
 	p.hideScreensaver()
-	p.beginDiagnostic(url, opt)
 
 	// Switching to a different item while playing: snapshot per-title settings
 	// and stop-report the old one before the context is overwritten.
@@ -1559,11 +1562,21 @@ func (p *Player) Play(url string, opt PlayOptions) map[string]any {
 	// process this play just claimed — see quitProcessIfUnclaimed.
 	p.claimMu.Lock()
 	defer p.claimMu.Unlock()
+	p.beginDiagnostic(url, opt)
 
+	hwdec := config.MPVDecodeAuto
+	if runtime.GOOS == "windows" {
+		hwdec = config.Load().MPVHardwareDecoding
+		p.diagMu.Lock()
+		if p.currentDiagnostic != nil {
+			p.currentDiagnostic.RequestedHWDec = hwdec
+		}
+		p.diagMu.Unlock()
+	}
 	var result map[string]any
 	reused := false
 	if p.isRunning() {
-		result = p.loadInReusedProcess(url, opt, startValue, speed, subDelay, audioDelay)
+		result = p.loadInReusedProcess(url, opt, startValue, hwdec, speed, subDelay, audioDelay)
 		reused = mpvCommandOK(result)
 		if !reused {
 			// mpv was flagged running but would not take the load. The usual
@@ -1591,8 +1604,20 @@ func (p *Player) Play(url string, opt PlayOptions) map[string]any {
 	}
 	if !reused {
 		playerLog, mpvLog := openPlayerLog()
+		if runtime.GOOS == "windows" {
+			p.diagMu.Lock()
+			p.mpvRuntime = mpvRuntimeDiagnostic{}
+			if p.currentDiagnostic != nil {
+				p.currentDiagnostic.DecoderOpened = false
+				p.currentDiagnostic.DecoderStartup = nil
+			}
+			p.diagMu.Unlock()
+			if playerLog != nil {
+				playerLog.windowsDiagnostic = p.recordMPVLogLine
+			}
+		}
 		exe := p.mpvExe()
-		args := initialMPVArgs(url, p.socket)
+		args := initialMPVArgs(url, p.socket, hwdec)
 		if hint, ok := p.resolveMonitorHint(); ok {
 			// Appended after --fs-screen=current above: mpv takes the last
 			// value for a repeated option, so this overrides it when a hint
@@ -1619,6 +1644,11 @@ func (p *Player) Play(url string, opt PlayOptions) map[string]any {
 			// Verbose output is captured by Go's bounded writer below, so a
 			// long-lived mpv process cannot grow the log without limit.
 			args = append(args, "--msg-level=all=v")
+			if runtime.GOOS == "windows" {
+				// Redirected AV progress otherwise pushes decoder startup out of
+				// the report's tail in seconds. IPC still captures sync and drops.
+				args = append(args, "--quiet", "--msg-color=no")
+			}
 		}
 		if opt.StartSeconds > 0 {
 			args = append(args, "--start="+startValue)

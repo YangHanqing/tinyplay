@@ -62,7 +62,7 @@ func SettingsFor(requestLang string) map[string]any {
 
 // ResetAll clears every server/account and user preference back to defaults
 // — the settings danger-zone "reset everything" action. Installation-level
-// settings with no phone-UI control (listen port, mpv path) are left alone.
+// settings with no phone-UI control (listen port, mpv path, decoding mode) are left alone.
 func ResetAll() map[string]any {
 	patch(func(cfg *Config) {
 		cfg.Servers = []*Server{}
@@ -209,6 +209,28 @@ func SetSeekSeconds(backward, forward int) map[string]any {
 func SetMpvCacheSecs(secs int) map[string]any {
 	patch(func(cfg *Config) { cfg.MpvCacheSecs = NormalizeMpvCacheSecs(secs) })
 	return Settings()
+}
+
+const (
+	MPVDecodeAuto      = "auto-safe"
+	MPVDecodeD3D11Copy = "d3d11va-copy"
+	MPVDecodeDXVA2Copy = "dxva2-copy"
+	MPVDecodeSoftware  = "no"
+)
+
+// normalizeMPVHardwareDecoding accepts the fixed Windows tray choices.
+// An older config without the field keeps TinyPlay's automatic default.
+func normalizeMPVHardwareDecoding(mode string) string {
+	switch mode {
+	case MPVDecodeD3D11Copy, MPVDecodeDXVA2Copy, MPVDecodeSoftware:
+		return mode
+	default:
+		return MPVDecodeAuto
+	}
+}
+
+func SetMPVHardwareDecoding(mode string) {
+	patch(func(cfg *Config) { cfg.MPVHardwareDecoding = normalizeMPVHardwareDecoding(mode) })
 }
 
 // MpvExe returns the user's persisted custom mpv executable path, or "" if

@@ -14,7 +14,7 @@ import (
 // autoplay transition tears the window down and cold-starts a new process,
 // which the viewer sees as the player closing and reopening.
 func TestSpawnArgsKeepMPVAliveAndVisibleAcrossEOF(t *testing.T) {
-	args := strings.Join(initialMPVArgs("http://example/video", "/tmp/test"), " ")
+	args := strings.Join(initialMPVArgs("http://example/video", "/tmp/test", "auto-safe"), " ")
 	for _, want := range []string{"--idle=yes", "--force-window=yes", "--keep-open=no"} {
 		if !strings.Contains(args, want) {
 			t.Fatalf("spawn args = %q, want %s", args, want)

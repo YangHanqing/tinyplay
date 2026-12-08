@@ -95,6 +95,7 @@ type Config struct {
 	// bundled → system fallback stays the default, supported path; see
 	// internal/player.DetectMPV for the full priority order.
 	MpvExe               string               `json:"mpv_exe"`
+	MPVHardwareDecoding  string               `json:"mpv_hardware_decoding,omitempty"`
 	MpvCacheSecs         int                  `json:"mpv_cache_secs"`
 	SeekBackwardSecs     int                  `json:"seek_backward_secs,omitempty"`
 	SeekForwardSecs      int                  `json:"seek_forward_secs,omitempty"`
@@ -480,6 +481,7 @@ func loadLocked() (*Config, bool) {
 		srv.Type = NormalizeServerType(srv.Type)
 	}
 	cfg.Language = NormalizeLanguage(cfg.Language)
+	cfg.MPVHardwareDecoding = normalizeMPVHardwareDecoding(cfg.MPVHardwareDecoding)
 	// 8080 was the old shared default across all three branches; treat a config
 	// still carrying it as unset so existing installs move to the new default.
 	if cfg.ListenPort == 0 || cfg.ListenPort == 8080 {

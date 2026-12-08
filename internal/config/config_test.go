@@ -91,6 +91,22 @@ func TestResetAllClearsWebsiteCustomSites(t *testing.T) {
 	}
 }
 
+func TestMPVHardwareDecodingPreference(t *testing.T) {
+	useTempData(t)
+	if got := Load().MPVHardwareDecoding; got != MPVDecodeAuto {
+		t.Fatalf("default decode mode = %q", got)
+	}
+	SetMPVHardwareDecoding(MPVDecodeDXVA2Copy)
+	ResetAll()
+	if got := Load().MPVHardwareDecoding; got != MPVDecodeDXVA2Copy {
+		t.Fatalf("phone reset changed installed decode mode to %q", got)
+	}
+	SetMPVHardwareDecoding("unsupported")
+	if got := Load().MPVHardwareDecoding; got != MPVDecodeAuto {
+		t.Fatalf("invalid decode mode resolved to %q", got)
+	}
+}
+
 func TestInstallationIDPersistsAcrossLoadsAndReset(t *testing.T) {
 	useTempData(t)
 	first := InstallationID()

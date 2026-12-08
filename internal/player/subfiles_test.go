@@ -28,7 +28,7 @@ func TestSubtitleFileArgsOnePerURL(t *testing.T) {
 }
 
 func TestInitialArgsKeepPicturesOnScreen(t *testing.T) {
-	args := strings.Join(initialMPVArgs("x", "sock"), " ")
+	args := strings.Join(initialMPVArgs("x", "sock", "auto-safe"), " ")
 	if !strings.Contains(args, "--image-display-duration=inf") {
 		t.Fatalf("a picture would vanish after mpv's 1s default: %s", args)
 	}

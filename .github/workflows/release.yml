@@ -1,5 +1,5 @@
-# Builds the Windows installer, with mpv bundled, and attaches it to the GitHub
-# Release when you push a v* tag:
+# Builds the Windows installer, with mpv bundled, and attaches it to a draft
+# GitHub Release when you push a v* tag:
 #
 #   Windows → TinyPlay-Setup-x64.exe      (install / upgrade in place)
 #
@@ -81,4 +81,5 @@ jobs:
         if: startsWith(github.ref, 'refs/tags/')
         uses: softprops/action-gh-release@v2
         with:
+          draft: true
           files: dist/TinyPlay-Setup-x64.exe

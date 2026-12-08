@@ -55,6 +55,9 @@ func (s *Server) playerDebugReport(w http.ResponseWriter, r *http.Request) {
 		},
 		"privacy": "Access tokens, passwords, and request headers are excluded.",
 	}
+	if startup, ok := diagnostics["decoder_startup"]; ok {
+		report["decoder_startup"] = startup
+	}
 	writeJSON(w, http.StatusOK, report)
 }
 
